@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v0.9.49  —  2026-11-28
+### What's new
+- ObjectExplorer runs on older Intel Macs again, back to macOS 10.15 Catalina
+- Tools shows how strong your Wi-Fi signal is, from red to green, on macOS and Linux
+- Translate, Explain, the shield's list and the bookmark form open over a web page that stays live behind them
+
+### All changes
+- on Windows, Ctrl+Z and Delete put a file in the Recycle Bin again
+- on Windows, the Browser loads its pages even when WebView2 was slow to start, without a restart
+- a web page that finishes loading late no longer takes your typing away from the app
+- Ask… from a web page puts your cursor in the agent's input
+- Open in Browser and a reload keep the app's light or dark theme
+- a new tab opens without a flash of the page it came from
+- photos://Years opens as folders of years again
+- a book shows no light line at its top or down its spine, at any font size or while you swipe a page
+- no ≡ menu icon in the activity bar on Windows and Linux
+
 ## v0.9.48  —  2026-11-27
 ### What's new
 - Convert a circuit board to KiCad, Eagle, IPC-2581, Specctra and every other board format it reads as text
