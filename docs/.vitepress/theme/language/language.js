@@ -97,5 +97,13 @@ export function useLanguage() {
 	function landing() {
 		return withBase(current().landing)
 	}
-	return { current, translate, landing }
+	// the page a link goes to in this language: its Chinese page when it has one
+	function pageOf(item) {
+		let page = item.link
+		if (item.chinese && current().name === "simplified_chinese") {
+			page = item.chinese
+		}
+		return page
+	}
+	return { current, translate, landing, pageOf }
 }

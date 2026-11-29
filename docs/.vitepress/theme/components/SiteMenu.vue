@@ -9,7 +9,7 @@ defineProps({
 })
 
 const emit = defineEmits(["close"])
-const { current, translate } = useLanguage()
+const { current, pageOf, translate } = useLanguage()
 
 // the switch to the other language's landing, as the header's row has it on a wider screen
 function otherLanguage() {
@@ -25,7 +25,7 @@ const menuLinks = [...headerLinks, ...footerLinks.filter(footerLink => headerLin
 <template>
 	<div id="site-menu" class="site-menu">
 		<nav class="site-menu-links" :aria-label="translate('Menu')">
-			<a v-for="menuLink in menuLinks" :key="menuLink.name" :href="linkOf(menuLink.link)" @click="emit('close')">{{ translate(menuLink.name) }}</a>
+			<a v-for="menuLink in menuLinks" :key="menuLink.name" :href="linkOf(pageOf(menuLink))" @click="emit('close')">{{ translate(menuLink.name) }}</a>
 			<a :href="withBase(otherLanguage().landing)" :lang="otherLanguage().code" target="_self" @click="chooseLanguage(otherLanguage().name)">{{ otherLanguage().title }}</a>
 		</nav>
 		<div class="site-menu-action">

@@ -2,14 +2,14 @@
 import { copyright, footerLinks, linkOf, socialLinks } from "../data/siteLinks.js"
 import { useLanguage } from "../language/language.js"
 
-const { translate } = useLanguage()
+const { pageOf, translate } = useLanguage()
 </script>
 
 <!-- the links and the social marks live in data/siteLinks.js, which the phone menu shows too -->
 <template>
 	<footer class="site-footer landing-wrap">
 		<nav class="site-footer-links" :aria-label="translate('Footer')">
-			<a v-for="footerLink in footerLinks" :key="footerLink.name" :href="linkOf(footerLink.link)">{{ translate(footerLink.name) }}</a>
+			<a v-for="footerLink in footerLinks" :key="footerLink.name" :href="linkOf(pageOf(footerLink))">{{ translate(footerLink.name) }}</a>
 			<span>{{ translate(copyright) }}</span>
 		</nav>
 		<nav class="site-footer-social" :aria-label="translate('Social media')">

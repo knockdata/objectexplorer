@@ -11,7 +11,7 @@ export const headerLinks = [
 
 export const footerLinks = [
 	{ name: "Pricing", link: "/pricing" },
-	{ name: "Privacy", link: "/privacy" },
+	{ name: "Privacy", link: "/privacy", chinese: "/chinese/privacy" },
 	{ name: "Terms", link: "/terms" },
 	{ name: "Jobs", link: "/jobs" },
 	{ name: "Contact", link: "mailto:rockie@knockdata.com" },
