@@ -4,6 +4,21 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.0  —  2026-11-29
+### What's new
+- Choose which file types ObjectExplorer opens by default on a Mac, a whole category at once or one type at a time
+- During a call, both faces show as circles in the window's corners while you keep working
+
+### All changes
+- calls connect through strict firewalls and pick up again after a dropped connection
+- the Browser blocks only ads and trackers, never a site's own files, so pages work as they should
+- a search typed in the Browser's address bar starts at the first Enter
+- closing a Browser tab shows the tab to its right
+- a tab opened from your bookmarks or the Heroes shows in the list of tabs
+- a book in the browser no longer cuts its last line in half at the bottom of a page
+- Convert To… in the Finder follows the app's light or dark theme
+- the Intel Mac app starts on macOS 10.15 Catalina again
+
 ## v0.9.49  —  2026-11-28
 ### What's new
 - ObjectExplorer runs on older Intel Macs again, back to macOS 10.15 Catalina
