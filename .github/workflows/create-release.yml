@@ -192,6 +192,8 @@ jobs:
             cp -a "candidate/mac-${TARGET#darwin-}/." unpacked/
             ditto -x -k "candidate/objectexplorer-app-$TARGET.zip" app-binary
             cp app-binary/ObjectExplorer.app/Contents/MacOS/ObjectExplorer unpacked/objectexplorer
+            # oe made here: an artifact keeps no symlink (1.0.1's first run: "tar: oe: Cannot stat")
+            ln -sf objectexplorer unpacked/oe
           else
             tar -xzf "candidate/objectexplorer-$TARGET.tar.gz" -C unpacked
           fi
@@ -261,6 +263,8 @@ jobs:
             ditto -x -k "candidate/objectexplorer-app-darwin-$cpu.zip" "work/app-$cpu"
             cp -a "candidate/mac-$cpu/." "work/darwin-$cpu/"
             cp "work/app-$cpu/ObjectExplorer.app/Contents/MacOS/ObjectExplorer" "work/darwin-$cpu/objectexplorer"
+            # oe, the command line's short name: made here, as an artifact keeps no symlink
+            ln -sf objectexplorer "work/darwin-$cpu/oe"
           done
       # the hardened runtime and a secure timestamp, both of which notarization asks for;
       # the .app's marker (Contents/Resources) is inside the seal. Its Finder extensions
