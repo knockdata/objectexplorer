@@ -18,18 +18,26 @@ run-name: ObjectExplorer ${{ inputs.version && format('v{0}{1}', inputs.version,
 #
 #   source           downloads the candidate, checks it against the tag's sha256 and its own
 #                    version against the tag
-#   smoke            the unsigned binaries on six runners: --version and an instant server + curl
-#   sign-macos       Developer ID, notarized, stapled: both .apps and both command line binaries;
-#                    each .app in a .dmg (dmgbuild: a link to Applications, a line saying to drag
-#                    it there), the .dmg signed, notarized and stapled too
-#   sign-windows     Azure Trusted Signing: ObjectExplorer.exe, .com, oe.exe, oe.com of both cpus
+#   smoke            the Linux binaries on their two runners: --version and an instant server + curl
+#                    (Linux files are not signed, so this is their check too)
+#   sign-macos       one Apple silicon machine for the whole of macOS: the arm64 smoke test on the
+#                    unsigned files first, then Developer ID, notarized, stapled: both .apps and both
+#                    command line binaries; each .app in a .dmg (dmgbuild: a link to Applications, a
+#                    line saying to drag it there), the .dmg signed, notarized and stapled too; then
+#                    the arm64 check on the signed files. One job, as GitHub's macOS arm64 queue
+#                    cancelled two of three separate requests for 1.0.1 ("not acquired by Runner")
+#   sign-windows     one Windows x64 machine: the x64 smoke test on the unsigned files first, then
+#                    Azure Trusted Signing: ObjectExplorer.exe, .com, oe.exe, oe.com of both cpus
 #                    (the last three the same 11 KB launcher, which starts ObjectExplorer.exe);
 #                    the msix packed again around the signed .exe (Publisher: the certificate's
-#                    subject) and signed; an .appinstaller per cpu
+#                    subject) and signed; an .appinstaller per cpu; then the x64 check on the
+#                    signed files, the msix installed
 #   package          SHA256SUMS of the signed files; publish.tar: the npm packages with the signed
 #                    binaries, the brew formula and cask with their sha256, a VS Code extension per platform
-#   check            the signed files on the six runners: codesign, spctl, stapler; Authenticode;
-#                    --version, instant + curl; Add-AppxPackage of the msix
+#   check            the signed files of the other two machines, Intel macOS and Windows arm64
+#                    (SHA256SUMS, codesign, spctl, stapler; Authenticode; --version, instant + curl;
+#                    Add-AppxPackage of the msix): arm64 macOS and x64 Windows were checked in their
+#                    signing jobs, Linux by its smoke test
 #   release          publish.tar on the draft release publish-<version>; the GitHub release (an
 #                    rc, 1.2.3-rc.1, is a prerelease: /releases/latest and so Check for Updates
 #                    never offer it)
@@ -160,14 +168,6 @@ jobs:
             target: linux-x64
           - runner: ubuntu-24.04-arm
             target: linux-arm64
-          - runner: macos-latest
-            target: darwin-arm64
-          - runner: macos-15-intel
-            target: darwin-x64
-          - runner: windows-latest
-            target: windows-x64
-          - runner: windows-11-arm
-            target: windows-arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     defaults:
@@ -213,7 +213,7 @@ jobs:
           PORT=9433 bash .github/check-binary.sh app/ObjectExplorer.app/Contents/MacOS/ObjectExplorer "$VERSION"
 
   sign-macos:
-    needs: [source, smoke]
+    needs: source
     runs-on: macos-latest
     timeout-minutes: 60
     outputs:
@@ -227,10 +227,25 @@ jobs:
       APPLE_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
       APPLE_API_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
     steps:
+      # first: checkout empties the workspace (.github/check-binary.sh)
+      - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
           name: candidate
           path: candidate
+      # this machine's own Mac (arm64), unsigned, before anything is signed: a broken binary stops
+      # the release before notarizing. The command line's folder is mac-arm64/ with the app's
+      # binary (the candidate holds it once); oe made here, as an artifact keeps no symlink
+      - name: Smoke test (arm64, unsigned)
+        run: |
+          set -euo pipefail
+          mkdir smoke-unpacked
+          cp -a candidate/mac-arm64/. smoke-unpacked/
+          ditto -x -k candidate/objectexplorer-app-darwin-arm64.zip smoke-app
+          cp smoke-app/ObjectExplorer.app/Contents/MacOS/ObjectExplorer smoke-unpacked/objectexplorer
+          ln -sf objectexplorer smoke-unpacked/oe
+          bash .github/check-binary.sh smoke-unpacked/objectexplorer "$VERSION"
+          PORT=9433 bash .github/check-binary.sh smoke-app/ObjectExplorer.app/Contents/MacOS/ObjectExplorer "$VERSION"
       # without a certificate only a dry run goes on, with the ad hoc signatures
       - id: identity
         name: Import the Developer ID
@@ -345,6 +360,35 @@ jobs:
             fi
           done
           ls -la signed
+      # the arm64 files as a person gets them, on this same machine (the check job's macOS part)
+      - name: Check the signed files (arm64)
+        env:
+          MAC_SIGNED: ${{ steps.identity.outputs.signed }}
+        run: |
+          set -euo pipefail
+          mkdir check-unpacked
+          tar -xzf signed/objectexplorer-mac-arm64.tar.gz -C check-unpacked
+          ditto -x -k signed/objectexplorer-app-darwin-arm64.zip check-app
+          if [ "$MAC_SIGNED" = "true" ]; then
+            codesign --verify --strict --verbose=2 check-unpacked/objectexplorer
+            codesign --verify --deep --strict --verbose=2 check-app/ObjectExplorer.app
+            spctl --assess --type execute --verbose=4 check-app/ObjectExplorer.app
+            validate() { for attempt in 1 2 3; do xcrun stapler validate "$1" && return 0; sleep 20; done; return 1; }
+            validate check-app/ObjectExplorer.app
+            codesign -dv --verbose=4 check-app/ObjectExplorer.app 2>&1 | grep -E "Authority|TeamIdentifier|Runtime" >> "$GITHUB_STEP_SUMMARY"
+            codesign --verify --strict --verbose=2 signed/objectexplorer-mac-arm64.dmg
+            spctl --assess --type open --context context:primary-signature --verbose=4 signed/objectexplorer-mac-arm64.dmg
+            validate signed/objectexplorer-mac-arm64.dmg
+            mounted=$(hdiutil attach -nobrowse -readonly signed/objectexplorer-mac-arm64.dmg | tail -1 | awk -F'\t' '{print $NF}')
+            codesign --verify --deep --strict "$mounted/ObjectExplorer.app"
+            test -L "$mounted/Applications"
+            hdiutil detach "$mounted" -quiet
+          else
+            echo "::warning::dry run without the Developer ID: signatures not checked"
+          fi
+          bash .github/check-binary.sh check-unpacked/objectexplorer "$VERSION"
+          COMMAND_LINE=1 bash .github/check-binary.sh check-unpacked/oe "$VERSION"
+          PORT=9433 bash .github/check-binary.sh check-app/ObjectExplorer.app/Contents/MacOS/ObjectExplorer "$VERSION"
       - uses: actions/upload-artifact@v6
         with:
           name: signed-macos
@@ -355,7 +399,7 @@ jobs:
         run: security delete-keychain "$RUNNER_TEMP/build.keychain" || true
 
   sign-windows:
-    needs: [source, smoke]
+    needs: source
     runs-on: windows-latest
     timeout-minutes: 60
     outputs:
@@ -368,10 +412,20 @@ jobs:
       # a step's own env is not visible to that step's if, so the signing secret lives here
       AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
     steps:
+      # first: checkout empties the workspace (.github/check-binary.sh)
+      - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
           name: candidate
           path: candidate
+      # this machine's own Windows (x64), unsigned, before anything is signed
+      - name: Smoke test (x64, unsigned)
+        shell: bash
+        run: |
+          set -euo pipefail
+          powershell -NoProfile -Command "Expand-Archive -Path candidate/objectexplorer-windows-x64.zip -DestinationPath smoke-unpacked"
+          bash .github/check-binary.sh smoke-unpacked/ObjectExplorer.com "$VERSION"
+          COMMAND_LINE=1 bash .github/check-binary.sh smoke-unpacked/oe.com "$VERSION"
       - id: secrets
         name: Signing or not
         shell: bash
@@ -481,6 +535,35 @@ jobs:
             }
           }
           Get-ChildItem signed
+      # the x64 files as a person gets them, on this same machine (the check job's Windows part)
+      - name: Check the signed files (x64)
+        if: steps.secrets.outputs.signed == 'true'
+        shell: powershell
+        run: |
+          Expand-Archive -Path "signed\objectexplorer-windows-x64.zip" -DestinationPath check-unpacked
+          foreach ($file in Get-ChildItem check-unpacked\*.exe, check-unpacked\*.com) {
+            $signature = Get-AuthenticodeSignature $file.FullName
+            Write-Output "$($file.Name): $($signature.Status) $($signature.SignerCertificate.Subject)"
+            if ($signature.Status -ne "Valid") { throw "$($file.Name) is not signed: $($signature.Status)" }
+          }
+          $msix = Get-AuthenticodeSignature "signed\objectexplorer-windows-x64.msix"
+          if ($msix.Status -ne "Valid") { throw "the msix is not signed: $($msix.Status)" }
+      - name: Check the signed programs (x64)
+        if: steps.secrets.outputs.signed == 'true'
+        shell: bash
+        run: |
+          bash .github/check-binary.sh check-unpacked/ObjectExplorer.com "$VERSION"
+          COMMAND_LINE=1 bash .github/check-binary.sh check-unpacked/oe.com "$VERSION"
+      - name: Check the msix installs (x64)
+        if: steps.secrets.outputs.signed == 'true'
+        shell: powershell
+        run: |
+          Add-AppxPackage -Path "signed\objectexplorer-windows-x64.msix"
+          $package = Get-AppxPackage KnockData.ObjectExplorer
+          Write-Output "installed $($package.PackageFullName) at $($package.InstallLocation)"
+          $said = & "$($package.InstallLocation)\ObjectExplorer.exe" --version window=false | Out-String
+          Remove-AppxPackage $package.PackageFullName
+          if ($said.Trim() -ne "objectexplorer $env:VERSION") { throw "the msix's ObjectExplorer.exe says '$($said.Trim())'" }
       - uses: actions/upload-artifact@v6
         with:
           name: signed-windows
@@ -490,7 +573,7 @@ jobs:
   # what the release publishes, all from the signed files: SHA256SUMS (what Check for Updates
   # checks a download against), the npm packages, the brew formula and cask
   package:
-    needs: [source, sign-macos, sign-windows]
+    needs: [source, smoke, sign-macos, sign-windows]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -608,16 +691,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-latest
-            target: linux-x64
-          - runner: ubuntu-24.04-arm
-            target: linux-arm64
-          - runner: macos-latest
-            target: darwin-arm64
           - runner: macos-15-intel
             target: darwin-x64
-          - runner: windows-latest
-            target: windows-x64
           - runner: windows-11-arm
             target: windows-arm64
     runs-on: ${{ matrix.runner }}
