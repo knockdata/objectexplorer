@@ -4,6 +4,14 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.1  —  2026-11-30
+### What's new
+- ObjectExplorer comes to VS Code: CAD drawings, circuit boards, databases and PDFs open in a VS Code tab
+
+### All changes
+- in VS Code, CAD and circuit board files kept as text (STEP, KiCad, DXF) open as drawings and boards, not as text
+- a DICOM scan opened in the browser no longer shows "core.wasm is not loaded" above it
+
 ## v1.0.0  —  2026-11-29
 ### What's new
 - Choose which file types ObjectExplorer opens by default on a Mac, a whole category at once or one type at a time
