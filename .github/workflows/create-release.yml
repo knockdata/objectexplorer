@@ -185,10 +185,15 @@ jobs:
       - name: unpack
         run: |
           mkdir unpacked
+          # a Mac's binary is in the candidate once, inside its app: its tarball's other files are mac-<cpu>/
           if [ "$RUNNER_OS" = "Windows" ]; then
             powershell -NoProfile -Command "Expand-Archive -Path candidate/objectexplorer-$TARGET.zip -DestinationPath unpacked"
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            cp -a "candidate/mac-${TARGET#darwin-}/." unpacked/
+            ditto -x -k "candidate/objectexplorer-app-$TARGET.zip" app-binary
+            cp app-binary/ObjectExplorer.app/Contents/MacOS/ObjectExplorer unpacked/objectexplorer
           else
-            tar -xzf "candidate/objectexplorer-${TARGET/darwin-/mac-}.tar.gz" -C unpacked
+            tar -xzf "candidate/objectexplorer-$TARGET.tar.gz" -C unpacked
           fi
           ls -la unpacked
       - name: the binary
@@ -249,10 +254,13 @@ jobs:
           fi
       - name: Unpack
         run: |
+          # the binary is in the candidate once, inside the app (foldone's create-release.sh make_candidate):
+          # the command line's folder is mac-<cpu>/ (oe, the marker, the notices) with the app's binary
           for cpu in arm64 x64; do
             mkdir -p "work/darwin-$cpu" "work/app-$cpu"
-            tar -xzf "candidate/objectexplorer-mac-$cpu.tar.gz" -C "work/darwin-$cpu"
             ditto -x -k "candidate/objectexplorer-app-darwin-$cpu.zip" "work/app-$cpu"
+            cp -a "candidate/mac-$cpu/." "work/darwin-$cpu/"
+            cp "work/app-$cpu/ObjectExplorer.app/Contents/MacOS/ObjectExplorer" "work/darwin-$cpu/objectexplorer"
           done
       # the hardened runtime and a secure timestamp, both of which notarization asks for;
       # the .app's marker (Contents/Resources) is inside the seal. Its Finder extensions
