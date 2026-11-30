@@ -27,7 +27,7 @@ run-name: ObjectExplorer ${{ inputs.version && format('v{0}{1}', inputs.version,
 #                    the msix packed again around the signed .exe (Publisher: the certificate's
 #                    subject) and signed; an .appinstaller per cpu
 #   package          SHA256SUMS of the signed files; publish.tar: the npm packages with the signed
-#                    binaries, the brew formula and cask with their sha256
+#                    binaries, the brew formula and cask with their sha256, a VS Code extension per platform
 #   check            the signed files on the six runners: codesign, spctl, stapler; Authenticode;
 #                    --version, instant + curl; Add-AppxPackage of the msix
 #   release          publish.tar on the draft release publish-<version>; the GitHub release (an
@@ -524,6 +524,30 @@ jobs:
             (cd npm && npm pack --silent "../$package" > /dev/null)
           done
           ls -la npm
+      # one VSIX per platform from the candidate's vscode/ folder (packaging/vscode, staged by foldone's
+      # tools/vscode_stage.sh) with the signed binary of the npm package beside it. Not for an rc: the
+      # Marketplace takes major.minor.patch only. A candidate made before the extension has no vscode/
+      - name: The VS Code extensions
+        run: |
+          set -euo pipefail
+          if [ -d candidate/vscode ] && [ "${VERSION%%-*}" = "$VERSION" ]; then
+            mkdir -p vsix
+            for target in darwin-arm64 darwin-x64 linux-arm64 linux-x64 win32-arm64 win32-x64; do
+              binary=objectexplorer
+              if [ "${target%%-*}" = "win32" ]; then
+                binary=objectexplorer.exe
+              fi
+              folder="vscode-$target"
+              cp -R candidate/vscode "$folder"
+              mkdir -p "$folder/bin"
+              cp "candidate/npm/objectexplorer-$target/bin/$binary" "$folder/bin/$binary"
+              echo '{ "kind": "vscode" }' > "$folder/bin/objectexplorer.install.json"
+              (cd "$folder" && npx --yes @vscode/vsce@4.1.1 package --target "$target" --out "../vsix/objectexplorer-$target-$VERSION.vsix")
+            done
+            ls -la vsix
+          else
+            echo "no VS Code extensions: no vscode/ in the candidate, or an rc"
+          fi
       - name: The brew formula and cask
         run: |
           set -euo pipefail
@@ -547,7 +571,12 @@ jobs:
           mkdir -p publish-files publish
           echo "$VERSION" > publish-files/version
           cp -R npm brew publish-files/
-          tar -cf publish/publish.tar -C publish-files version npm brew
+          inside=(version npm brew)
+          if [ -d vsix ]; then
+            cp -R vsix publish-files/
+            inside+=(vsix)
+          fi
+          tar -cf publish/publish.tar -C publish-files "${inside[@]}"
           tar -tvf publish/publish.tar
       - uses: actions/upload-artifact@v6
         with:

@@ -1,6 +1,6 @@
 name: release
 
-run-name: ObjectExplorer v${{ inputs.version }} to npm and brew
+run-name: ObjectExplorer v${{ inputs.version }} to npm, brew and the VS Code stores
 
 # A created release taken to everyone: npm and the Homebrew tap, from the GitHub releases
 # alone. create-release.yml made the release v<version> from the signed files and put publish.tar
@@ -16,6 +16,10 @@ run-name: ObjectExplorer v${{ inputs.version }} to npm and brew
 #                publishing; an rc under the dist-tag rc)
 #   npm-verify   the registry asked until it says so
 #   brew         knockdata/homebrew-tap's formula and cask (TAP_TOKEN); not for an rc
+#   vscode       knockdata.objectexplorer, one VSIX per platform, to the VS Code Marketplace (OIDC
+#                trusted publishing, the policy on the knockdata publisher names this file) and to
+#                Open VSX (OPEN_VSX, the organization's secret); not for an rc, nor a publish.tar
+#                made before the extension
 #
 # Each step leaves a version already published alone, so a run can be dispatched again.
 on:
@@ -43,6 +47,7 @@ jobs:
     outputs:
       version: ${{ steps.pick.outputs.version }}
       prerelease: ${{ steps.pick.outputs.prerelease }}
+      vsix: ${{ steps.pick.outputs.vsix }}
     steps:
       # through env, not ${{ }} inside the script: an expression is pasted in as text before
       # bash sees it, so a value typed with a quote in it would run as a command
@@ -81,9 +86,14 @@ jobs:
           if [ "$numbers" != "$version" ]; then
             prerelease=true
           fi
+          vsix=false
+          if [ -d publish/vsix ]; then
+            vsix=true
+          fi
           {
             echo "version=$version"
             echo "prerelease=$prerelease"
+            echo "vsix=$vsix"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v6
         with:
@@ -94,6 +104,12 @@ jobs:
         with:
           name: brew
           path: publish/brew
+          retention-days: 5
+      - uses: actions/upload-artifact@v6
+        if: steps.pick.outputs.vsix == 'true'
+        with:
+          name: vsix
+          path: publish/vsix
           retention-days: 5
 
   npm:
@@ -206,3 +222,64 @@ jobs:
             git push -q origin HEAD
             echo "the tap has $VERSION" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+  # knockdata.objectexplorer on both stores. The Marketplace trusts this repository and this file by
+  # name (the knockdata publisher's Trusted Publishing policy: knockdata / objectexplorer /
+  # release.yml), GitHub minting the OIDC token with id-token: write; Open VSX takes the
+  # organization's OPEN_VSX token. --skip-duplicate leaves a version already there alone, so a run
+  # can be dispatched again
+  vscode:
+    needs: source
+    if: needs.source.outputs.vsix == 'true' && needs.source.outputs.prerelease != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: vsix
+          path: vsix
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: VS Code Marketplace
+        run: |
+          set -euo pipefail
+          files=(vsix/objectexplorer-*-"$VERSION".vsix)
+          npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "${files[@]}"
+      - name: Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OPEN_VSX }}
+        run: |
+          set -euo pipefail
+          files=(vsix/objectexplorer-*-"$VERSION".vsix)
+          npx --yes ovsx@1.4.0 publish --skip-duplicate --packagePath "${files[@]}"
+      # the Marketplace lists a platform within minutes, Open VSX after its scan (2 minutes for 1.0.0):
+      # every 30 s until 10 minutes have passed
+      - name: Verify
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 20); do
+            marketplace=$(curl -s -X POST https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery \
+              -H 'Content-Type: application/json' -H 'Accept: application/json;api-version=3.0-preview.1' \
+              -d '{"filters":[{"criteria":[{"filterType":7,"value":"knockdata.objectexplorer"}]}],"flags":1}' \
+              | node -p 'const answer = JSON.parse(require("fs").readFileSync(0, "utf8")); (answer.results[0].extensions[0]?.versions ?? []).filter((each) => each.version === process.env.VERSION).length')
+            open_vsx=0
+            for target in darwin-arm64 darwin-x64 linux-arm64 linux-x64 win32-arm64 win32-x64; do
+              if curl -s "https://open-vsx.org/api/knockdata/objectexplorer/$target/$VERSION" | grep -q "\"version\":\"$VERSION\""; then
+                open_vsx=$((open_vsx + 1))
+              fi
+            done
+            if [ "$marketplace" = "6" ] && [ "$open_vsx" = "6" ]; then
+              echo "VS Code Marketplace and Open VSX list the 6 platforms of $VERSION after $attempt checks" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "attempt $attempt: the Marketplace lists $marketplace of 6, Open VSX $open_vsx of 6; waiting 30 s"
+            sleep 30
+          done
+          echo "::error::after 10 minutes the Marketplace lists $marketplace of 6 platforms of $VERSION, Open VSX $open_vsx of 6"
+          exit 1
