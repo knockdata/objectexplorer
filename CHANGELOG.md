@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.2  —  2026-12-01
+### What's new
+- Record a Demo lets you pick a window or a whole screen in macOS's own picker
+- Parquet, Avro, SAS and SPSS files open with a Structure view of how the file is built, unfolded part by part
+- Every setting can be changed from the command palette: type what it does and pick it
+
+### All changes
+- in Book mode, an e-book's words can be selected with the mouse to translate them; a finger still turns the page
+- ⌘+ and ⌘− step the font size in smaller steps around 100 %, in the app and in the browser
+- in a call, the faces in the corners are sharper and the call's buttons show over a Browser page
+- your own camera is no longer drawn over the other side's shared screen
+- Direct Recording in a call records the other side's own microphone at full quality and sends it after Stop
+- a call's Record button shows its dot again the moment you press Stop
+- Google Cloud Storage shows the project with its buckets, also when there is only one project
+- on iPhone and iPad, QLingo, Invite Friends and Account are the same in every country
+- a web page opens the library look that fits its device: touch on a phone or tablet, the explorer on a computer
+
 ## v1.0.1  —  2026-11-30
 ### What's new
 - ObjectExplorer comes to VS Code: CAD drawings, circuit boards, databases and PDFs open in a VS Code tab
