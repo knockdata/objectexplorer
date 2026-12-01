@@ -32,8 +32,16 @@ assistant's own program or address, under its own terms. [Translate](/agents/tra
 same with the word you selected and the sentence around it. It happens only when you pick it, and
 only to the one you picked.
 
+**What you translate on iPhone and iPad.** QLingo's Translate, and its Explain, send the words you
+selected and the sentence around them to objectexplorer.com, which asks Anthropic's Claude for the
+answer and sends it back. Nothing else of the file goes, and only when you pick Translate or
+Explain. objectexplorer.com keeps neither the words nor the answer: only how much of this install's
+translation credit was spent. Anthropic handles them under its
+[commercial terms](https://www.anthropic.com/legal/commercial-terms), which do not let it train on them.
+
 **The web pages you open.** The [Browser](/explore/browser) loads the pages you go to, as any
-browser does, and words typed in its address bar are searched with DuckDuckGo. The
+browser does, and words typed in its address bar are searched with Google, or the search engine
+you chose in its settings. The
 [Heroes](/explore/heroes) you follow are read from the links you gave them: their blog's feed,
 YouTube, GitHub, Mastodon, Bluesky, Hacker News (through Algolia's search of it), Reddit or Medium,
 each asked at most every so often and only while the Heroes show or you press Refresh. On a Mac, an
@@ -68,13 +76,14 @@ data or a path on this machine, except a file you send us yourself.
 | Google: your picture                          | whenever the account icon shows it, after you signed in with Google         |
 | Let's Encrypt: a certificate for your domain  | a server started with `tls=auto`, at its first start and before it runs out |
 | objectexplorer.com: anonymous usage counts    | on iOS, once a day, only after you said yes                                 |
+| objectexplorer.com, then Claude: a translation | on iOS, each time you pick Translate or Explain in QLingo (above)          |
 
 **Usage reporting is opt-in, on iOS only.** The iOS app asks once at its first start whether it
 may send anonymous counts, and once more later; it sends nothing until you say yes. A yes sends,
 once a day, the kinds of files opened the days before (their extension, a size range, how long
 they stayed open): never a name, a path, the content, or anything that tells who or which device
 sent it. Your answer is a switch on ObjectExplorer's page in the Settings app, which you can turn
-off at any time. In mainland China the question is never asked and nothing is sent. The desktop
+off at any time. The desktop
 app sends no counts of what you open: only the daily line of which version it runs, above, once you
 allowed it. No app has crash reporting. What the app measures about itself —
 how long each file took to open, what its memory was made of — stays in `~/.objectexplorer`.
