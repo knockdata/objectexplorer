@@ -5,7 +5,6 @@ import { onMounted, onUnmounted, ref, watch } from "vue"
 import { headerLinks, linkOf } from "../data/siteLinks.js"
 import { chooseLanguage, LANGUAGES, useLanguage } from "../language/language.js"
 import { attachGlass, detachGlass } from "../glass/glass.js"
-import ShareLink from "./ShareLink.vue"
 import SiteMenu from "./SiteMenu.vue"
 
 // Every page wears this header. "Open App" is a plain link that leaves the site for the app, so the
@@ -72,15 +71,8 @@ onUnmounted(function () {
 			</nav>
 			<a class="landing-nav-language" :href="withBase(otherLanguage().landing)" :lang="otherLanguage().code" target="_self" @click="chooseLanguage(otherLanguage().name)">{{ otherLanguage().title }}</a>
 			<!-- target: VitePress's router leaves a link with one alone, so this is a real page load -->
-			<a class="landing-nav-action landing-nav-secondary desktop-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
+			<a class="landing-nav-action landing-nav-secondary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<a v-glass="'brand'" class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
-			<ShareLink
-				class="landing-nav-action mobile-only"
-				url="https://objectexplorer.com/"
-				title="ObjectExplorer"
-				:text="translate('The VS Code for cloud storage. Open it on the computer you work on.')"
-				:label="translate('App link')"
-			/>
 			<button class="landing-nav-menu-button" type="button" aria-controls="site-menu" :aria-expanded="menuOpen" :aria-label="translate('Menu')" @click="toggleMenu">
 				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 					<path v-if="menuOpen" d="M6 6l12 12M18 6 6 18" />

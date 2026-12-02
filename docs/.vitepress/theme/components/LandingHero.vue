@@ -30,7 +30,7 @@ const { translate } = useLanguage()
 				{{ translate("Worried an agent reads your secrets? Download ObjectExplorer: we remove PII before an agent reads it") }}
 			</p>
 			<div class="landing-hero-actions" style="display: flex;">
-				<a v-glass="'brand'" class="landing-hero-primary desktop-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
+				<a v-glass="'brand'" class="landing-hero-primary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 				<p class="landing-hero-note desktop-only">
 					<span style="display: block;">{{ translate("It opens right here.") }}</span>
 					<span style="display: block;">{{ translate("Nothing leaves your browser.") }}</span>
@@ -46,8 +46,8 @@ const { translate } = useLanguage()
 			</div>
 			
 			<p class="landing-hero-note mobile-only">
-				{{ translate("A desktop app: a tree, a grid and a notebook side by side.") }}
-				<b>{{ translate("Send the link to the computer you work on.") }}</b>
+				{{ translate("Open App works right here on your phone.") }}
+				<b>{{ translate("For the desktop app, send the download link to the computer you work on.") }}</b>
 			</p>
 		</div>
 		<div v-if="pinned === false" class="landing-hero-demo">

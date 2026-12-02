@@ -31,12 +31,13 @@ const menuLinks = [...headerLinks, ...footerLinks.filter(footerLink => headerLin
 		<div class="site-menu-action">
 			<a class="landing-nav-action landing-nav-secondary desktop-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<a class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
+			<a v-glass="'brand'" class="landing-nav-action landing-nav-primary mobile-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<ShareLink
 				class="landing-nav-action mobile-only"
-				url="https://objectexplorer.com/"
-				title="ObjectExplorer"
-				:text="translate('The VS Code for cloud storage. Open it on the computer you work on.')"
-				:label="translate('App link')"
+				url="https://objectexplorer.com/download"
+				:title="translate('Download ObjectExplorer')"
+				:text="translate('ObjectExplorer is a desktop app. Open this link on your computer to install it.')"
+				:label="translate('Share the download link')"
 			/>
 		</div>
 		<nav class="site-menu-social" :aria-label="translate('Social media')">

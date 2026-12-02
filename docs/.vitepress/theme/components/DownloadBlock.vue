@@ -157,6 +157,7 @@ async function copyCommand(text) {
 				:text="translate('ObjectExplorer is a desktop app. Open this link on your computer to install it.')"
 				:label="translate('Share the download link')"
 			/>
+			<p><a href="https://objectexplorer.com/app/" target="_self">{{ translate("Or open the app right here") }}</a></p>
 		</div>
 
 		<div v-for="run in runs" :key="run.title" class="download-run">
