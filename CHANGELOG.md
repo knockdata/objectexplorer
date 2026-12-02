@@ -4,6 +4,21 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.3  —  2026-12-02
+### What's new
+- On a phone, ObjectExplorer can be added to the home screen as a web app, and its library shows how in each browser
+- In Book mode, a PDF's words can be selected to translate, explain, ask about or copy them
+
+### All changes
+- a book's page turns only from a small corner, so a selection or a mark near a corner no longer turns it
+- the Annotate pen shows it is on by its colour, and a mark can be made in an e-book paragraph that starts with a note
+- an e-book's text note lies over its line instead of pushing the words aside
+- Recently Opened also shows the files opened in another window or browser page
+- a window resized while the screen slept no longer stays stretched until it is clicked
+- in Safari on iPhone, the bar at the top takes the app's colour
+- on a phone, an e-book no longer offers Present: it already reads one screen at a time
+- in a browser, Best Moment is no longer in the ••• menu, since a web page cannot read the photo library
+
 ## v1.0.2  —  2026-12-01
 ### What's new
 - Record a Demo lets you pick a window or a whole screen in macOS's own picker
