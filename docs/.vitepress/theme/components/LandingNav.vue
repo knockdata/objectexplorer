@@ -175,7 +175,9 @@ onUnmounted(function () {
 	corner-shape: var(--pill-shape);
 	cursor: pointer;
 	font-size: 15px;
+	min-width: 120px;
 	padding: 8px 16px;
+	text-align: center;
 	text-wrap: nowrap;
 }
 
@@ -183,7 +185,7 @@ onUnmounted(function () {
 	background: var(--brand-soft);
 }
 
-/* Download is the call to action; Open App sits beside it, muted */
+/* Download is the call to action; Open App sits beside it, muted; both one width (min-width above), whatever the language */
 .landing-nav .landing-nav-primary {
 	color: var(--brand);
 	font-weight: 600;
