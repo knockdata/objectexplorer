@@ -52,7 +52,7 @@ const { translate } = useLanguage()
 		</div>
 		<div v-if="pinned === false" class="landing-hero-demo">
 			<HeroVideo />
-			<p class="landing-hero-caption">{{ translate("The two-minute tour. Click it to play.") }}</p>
+			<p class="landing-hero-caption">{{ translate("The ObjectExplorer song. Click it to play.") }}</p>
 		</div>
 	</section>
 </template>

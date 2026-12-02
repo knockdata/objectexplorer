@@ -7,7 +7,7 @@ const { translate } = useLanguage()
 
 <template>
 	<div class="hero-video-frame">
-		<YoutubePlayer video="hDgvhjoIy4Y" poster="/video/poster.png" :title="translate('ObjectExplorer, the two-minute tour')" own="/video/objectexplorer.mp4" />
+		<YoutubePlayer video="FgdjLa_Gyo0" poster="/video/song.jpg" :title="translate('ObjectExplorer, the song')" own="/video/objectexplorer.mp4" />
 	</div>
 </template>
 
