@@ -28,10 +28,12 @@
 	--glass-tint: rgb(77 255 159 / 0.9);
 }
 
+/* the layers follow the control's corner, a squircle where the browser draws one */
 .glass-lens,
 .glass-glow,
 .glass-rim {
 	border-radius: inherit;
+	corner-shape: inherit;
 	inset: 0;
 	pointer-events: none;
 	position: absolute;
@@ -59,7 +61,7 @@
 	background:
 		radial-gradient(circle 90px at var(--glass-light-x) var(--glass-light-y), rgb(255 255 255 / calc(var(--glass-rim-rest) + var(--glass-rim-light) * var(--glass-light-strength))), transparent),
 		radial-gradient(circle 70px at var(--glass-echo-x) var(--glass-echo-y), rgb(255 255 255 / calc(var(--glass-rim-rest) * 0.6 + var(--glass-rim-light) * 0.5 * var(--glass-light-strength))), transparent),
-		linear-gradient(rgb(234 241 248 / 0.12), rgb(234 241 248 / 0.12));
+		linear-gradient(var(--glass-rim-base, rgb(234 241 248 / 0.12)), var(--glass-rim-base, rgb(234 241 248 / 0.12)));
 	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 	padding: 1.5px;
 }

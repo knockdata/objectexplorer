@@ -151,13 +151,14 @@ async function copyCommand(text) {
 			<h3>{{ translate("Install it on the computer you work on") }}</h3>
 			<p>{{ translate("ObjectExplorer is a desktop app for macOS, Windows and Linux. Send yourself the link and open it there.") }}</p>
 			<ShareLink
+				v-glass="'clear'"
 				class="download-share-button"
 				url="https://objectexplorer.com/download"
 				:title="translate('Download ObjectExplorer')"
 				:text="translate('ObjectExplorer is a desktop app. Open this link on your computer to install it.')"
 				:label="translate('Share the Download Link')"
 			/>
-			<a class="download-open-app" href="https://objectexplorer.com/app/" target="_self">{{ translate("Open the App Right Here") }}</a>
+			<a v-glass="'clear'" class="download-open-app" href="https://objectexplorer.com/app/" target="_self">{{ translate("Open the App Right Here") }}</a>
 		</div>
 
 		<div v-for="run in runs" :key="run.title" class="download-run">

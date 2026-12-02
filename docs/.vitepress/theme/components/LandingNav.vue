@@ -71,7 +71,7 @@ onUnmounted(function () {
 			</nav>
 			<a class="landing-nav-language" :href="withBase(otherLanguage().landing)" :lang="otherLanguage().code" target="_self" @click="chooseLanguage(otherLanguage().name)">{{ otherLanguage().title }}</a>
 			<!-- target: VitePress's router leaves a link with one alone, so this is a real page load -->
-			<a class="landing-nav-action landing-nav-secondary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
+			<a v-glass="'clear'" class="landing-nav-action landing-nav-secondary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<a v-glass="'clear'" class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
 			<button class="landing-nav-menu-button" type="button" aria-controls="site-menu" :aria-expanded="menuOpen" :aria-label="translate('Menu')" @click="toggleMenu">
 				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -167,10 +167,12 @@ onUnmounted(function () {
 
 /* the same pill as the landing's own primary button */
 .landing-nav .landing-nav-action {
+	--glass-rim-base: rgb(77 255 159 / 0.6);
 	background: transparent;
-	border: 1.5px solid var(--brand-glow);
+	border: 0;
 	border-radius: 999px;
 	color: var(--brand);
+	corner-shape: squircle;
 	cursor: pointer;
 	font-size: 15px;
 	padding: 8px 16px;
@@ -193,7 +195,7 @@ onUnmounted(function () {
 }
 
 .landing-nav .landing-nav-secondary {
-	border-color: var(--rule);
+	--glass-rim-base: rgb(234 241 248 / 0.12);
 	color: var(--chalk-2);
 	font-weight: 400;
 }
@@ -203,10 +205,11 @@ onUnmounted(function () {
 	color: var(--chalk);
 }
 
-/* the search is a pill, and wide: the row has room for it (on a phone it takes all of it) */
+/* the search is a pill as wide as its label and shortcut (on a phone the same, its icon in the middle) */
 .landing-nav .DocSearch-Button {
 	border-radius: 999px;
-	width: 240px;
+	corner-shape: squircle;
+	width: 140px;
 }
 
 .landing-nav .DocSearch-Button .DocSearch-Button-Container {
@@ -238,15 +241,10 @@ onUnmounted(function () {
 		column-gap: 10px;
 	}
 
-	.landing-nav .VPNavBarSearch,
-	.landing-nav .VPNavBarSearch #local-search {
-		flex: 1 1 auto;
-	}
-
 	.landing-nav .DocSearch-Button {
 		height: 40px;
 		justify-content: center;
-		width: 100%;
+		width: 140px;
 	}
 
 	.landing-nav-inner > .landing-nav-action,

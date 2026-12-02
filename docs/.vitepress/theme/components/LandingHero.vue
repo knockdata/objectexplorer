@@ -119,10 +119,12 @@ const { translate } = useLanguage()
 }
 
 .landing-hero .landing-hero-primary {
+	--glass-rim-base: rgb(77 255 159 / 0.6);
 	align-items: center;
-	border: 1.5px solid var(--brand-glow);
+	border: 0;
 	border-radius: 999px;
 	color: var(--brand);
+	corner-shape: squircle;
 	cursor: pointer;
 	display: inline-flex;
 	font-family: var(--landing-font);
@@ -133,14 +135,13 @@ const { translate } = useLanguage()
 	letter-spacing: -0.008em;
 	padding: 14px 28px;
 	text-decoration: none;
-	transition: border-color 0.18s ease, transform 0.18s ease;
+	transition: transform 0.18s ease;
 	white-space: nowrap;
 	width: min(19rem, 100%);
 }
 
-/* Open App and Share the Download Link are one width, the same dark pill with a green border and green text */
+/* the glass edge is the border: green, lit by the pointer */
 .landing-hero .landing-hero-primary:hover {
-	border-color: var(--brand);
 	transform: translateY(-1px);
 }
 

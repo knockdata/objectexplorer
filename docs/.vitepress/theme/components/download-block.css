@@ -217,8 +217,10 @@ html[data-platform="windows"][data-architecture="x86"] .download .download-platf
 .download .download-share-button,
 .download .download-open-app {
 	align-items: center;
+	border: 0;
 	border-radius: 999px;
 	box-sizing: border-box;
+	corner-shape: squircle;
 	display: flex;
 	font-size: 16px;
 	font-weight: 600;
@@ -228,15 +230,13 @@ html[data-platform="windows"][data-architecture="x86"] .download .download-platf
 	width: 100%;
 }
 
-/* the share button is the dark pill with a green border and text; the app link under it the same pill, neutral */
+/* the glass's own edge is the border: green for the share button, neutral for the app link under it */
 .download .download-share-button {
-	background: var(--ink);
-	border: 1.5px solid var(--brand-glow);
+	--glass-rim-base: rgb(77 255 159 / 0.6);
 	color: var(--brand);
 }
 
 .download .download-open-app {
-	border: 1.5px solid var(--rule);
 	color: var(--chalk-2);
 	margin-top: 14px;
 }

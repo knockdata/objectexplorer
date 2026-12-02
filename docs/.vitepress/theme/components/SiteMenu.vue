@@ -29,7 +29,7 @@ const menuLinks = [...headerLinks, ...footerLinks.filter(footerLink => headerLin
 			<a :href="withBase(otherLanguage().landing)" :lang="otherLanguage().code" target="_self" @click="chooseLanguage(otherLanguage().name)">{{ otherLanguage().title }}</a>
 		</nav>
 		<div class="site-menu-action">
-			<a class="landing-nav-action landing-nav-secondary desktop-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
+			<a v-glass="'clear'" class="landing-nav-action landing-nav-secondary desktop-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<a class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
 			<a v-glass="'clear'" class="landing-nav-action landing-nav-primary mobile-only" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 			<ShareLink
