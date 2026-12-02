@@ -30,7 +30,7 @@ const { translate } = useLanguage()
 				{{ translate("Worried an agent reads your secrets? Download ObjectExplorer: we remove PII before an agent reads it") }}
 			</p>
 			<div class="landing-hero-actions" style="display: flex;">
-				<a v-glass="'brand'" class="landing-hero-primary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
+				<a v-glass="'clear'" class="landing-hero-primary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
 				<p class="landing-hero-note desktop-only">
 					<span style="display: block;">{{ translate("It opens right here.") }}</span>
 					<span style="display: block;">{{ translate("Nothing leaves your browser.") }}</span>
@@ -41,7 +41,7 @@ const { translate } = useLanguage()
 					url="https://objectexplorer.com/download"
 					:title="translate('Download ObjectExplorer')"
 					:text="translate('ObjectExplorer is a desktop app. Open this link on your computer to install it.')"
-					:label="translate('Share the download link')"
+					:label="translate('Share the Download Link')"
 				/>
 			</div>
 			
@@ -120,38 +120,28 @@ const { translate } = useLanguage()
 
 .landing-hero .landing-hero-primary {
 	align-items: center;
-	background: var(--brand);
-	border: 0;
-	border-radius: 6px;
-	box-shadow: 0 0 0 1px var(--brand-glow), 0 18px 40px -22px var(--brand-glow);
-	color: var(--brand-text);
+	border: 1.5px solid var(--brand-glow);
+	border-radius: 999px;
+	color: var(--brand);
 	cursor: pointer;
 	display: inline-flex;
 	font-family: var(--landing-font);
 	font-size: 17px;
 	font-weight: 600;
 	gap: 10px;
+	justify-content: center;
 	letter-spacing: -0.008em;
-	padding: 15px 26px;
+	padding: 14px 28px;
 	text-decoration: none;
-	transition: box-shadow 0.18s ease, transform 0.18s ease;
+	transition: border-color 0.18s ease, transform 0.18s ease;
+	white-space: nowrap;
+	width: min(19rem, 100%);
 }
 
+/* Open App and Share the Download Link are one width, the same dark pill with a green border and green text */
 .landing-hero .landing-hero-primary:hover {
-	box-shadow: 0 0 0 1px var(--brand), 0 22px 46px -20px var(--brand-glow);
+	border-color: var(--brand);
 	transform: translateY(-1px);
-}
-
-/* on a desktop Download in the header is the call to action, so Open App is outlined only */
-.landing-hero button.landing-hero-primary {
-	background: transparent;
-	box-shadow: 0 0 0 1.5px var(--brand-glow);
-	color: var(--brand);
-}
-
-.landing-hero button.landing-hero-primary:hover {
-	background: var(--brand-soft);
-	box-shadow: 0 0 0 1.5px var(--brand);
 }
 
 .landing-hero-note {

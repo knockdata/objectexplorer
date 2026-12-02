@@ -38,7 +38,7 @@ export default {
 	"Send the link to the computer you work on.": "把链接发到工作电脑上打开。",
 	"Open App works right here on your phone.": "在手机上直接打开就能用。",
 	"For the desktop app, send the download link to the computer you work on.": "要用桌面版，把下载链接发到工作电脑上。",
-	"Or open the app right here": "或者直接在这里打开",
+	"Open the App Right Here": "或者直接在这里打开",
 	"The two-minute tour. Click it to play.": "两分钟快速了解（英文），点击播放",
 	"ObjectExplorer, the two-minute tour": "两分钟了解 ObjectExplorer",
 	"Play the film": "播放视频",
@@ -75,7 +75,7 @@ export default {
 	// the download
 	"Download ObjectExplorer": "下载 ObjectExplorer",
 	"ObjectExplorer is a desktop app. Open this link on your computer to install it.": "ObjectExplorer 是桌面应用，请在电脑上打开此链接安装。",
-	"Share the download link": "分享下载链接",
+	"Share the Download Link": "分享下载链接",
 	"Open it once and see your own storage in it.": "一次安装，直接浏览你的存储",
 	"Runs completely on your own machine, no data leaves it": "完全在你自己的电脑上运行，数据不会离开本机",
 	"Download from": "下载渠道",

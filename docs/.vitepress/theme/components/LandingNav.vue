@@ -72,7 +72,7 @@ onUnmounted(function () {
 			<a class="landing-nav-language" :href="withBase(otherLanguage().landing)" :lang="otherLanguage().code" target="_self" @click="chooseLanguage(otherLanguage().name)">{{ otherLanguage().title }}</a>
 			<!-- target: VitePress's router leaves a link with one alone, so this is a real page load -->
 			<a class="landing-nav-action landing-nav-secondary" :href="appLink" target="_self">{{ translate("Open App") }}</a>
-			<a v-glass="'brand'" class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
+			<a v-glass="'clear'" class="landing-nav-action landing-nav-primary desktop-only" :href="withBase('/download')">{{ translate("Download") }}</a>
 			<button class="landing-nav-menu-button" type="button" aria-controls="site-menu" :aria-expanded="menuOpen" :aria-label="translate('Menu')" @click="toggleMenu">
 				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 					<path v-if="menuOpen" d="M6 6l12 12M18 6 6 18" />
@@ -165,11 +165,11 @@ onUnmounted(function () {
 	color: var(--chalk);
 }
 
-/* the same rounded rectangle as the landing's own primary button */
+/* the same pill as the landing's own primary button */
 .landing-nav .landing-nav-action {
 	background: transparent;
-	/* border: 1.5px solid var(--brand-glow); */
-	border-radius: 6px;
+	border: 1.5px solid var(--brand-glow);
+	border-radius: 999px;
 	color: var(--brand);
 	cursor: pointer;
 	font-size: 15px;
@@ -183,9 +183,7 @@ onUnmounted(function () {
 
 /* Download is the call to action; Open App sits beside it, muted */
 .landing-nav .landing-nav-primary {
-	/* background: var(--brand);
-	border-color: var(--brand); */
-	color: var(--brand-text);
+	color: var(--brand);
 	font-weight: 600;
 }
 
@@ -197,11 +195,22 @@ onUnmounted(function () {
 .landing-nav .landing-nav-secondary {
 	border-color: var(--rule);
 	color: var(--chalk-2);
+	font-weight: 400;
 }
 
 .landing-nav .landing-nav-secondary:hover {
 	background: var(--rule-soft);
 	color: var(--chalk);
+}
+
+/* the search is a pill, and wide: the row has room for it (on a phone it takes all of it) */
+.landing-nav .DocSearch-Button {
+	border-radius: 999px;
+	width: 240px;
+}
+
+.landing-nav .DocSearch-Button .DocSearch-Button-Container {
+	margin-left: 4px;
 }
 
 /* the search's ⌘ K keys bare on its glass: VitePress draws a border round them */
@@ -229,9 +238,15 @@ onUnmounted(function () {
 		column-gap: 10px;
 	}
 
+	.landing-nav .VPNavBarSearch,
+	.landing-nav .VPNavBarSearch #local-search {
+		flex: 1 1 auto;
+	}
+
 	.landing-nav .DocSearch-Button {
 		height: 40px;
-		width: 32px;
+		justify-content: center;
+		width: 100%;
 	}
 
 	.landing-nav-inner > .landing-nav-action,

@@ -214,12 +214,36 @@ html[data-platform="windows"][data-architecture="x86"] .download .download-platf
 	margin: 0 0 18px;
 }
 
-.download .download-share-button {
-	background: var(--brand);
-	border-color: var(--brand);
-	color: var(--brand-text);
+.download .download-share-button,
+.download .download-open-app {
+	align-items: center;
+	border-radius: 999px;
+	box-sizing: border-box;
+	display: flex;
+	font-size: 16px;
 	font-weight: 600;
+	justify-content: center;
 	padding: 12px 20px;
+	text-decoration: none;
+	width: 100%;
+}
+
+/* the share button is the dark pill with a green border and text; the app link under it the same pill, neutral */
+.download .download-share-button {
+	background: var(--ink);
+	border: 1.5px solid var(--brand-glow);
+	color: var(--brand);
+}
+
+.download .download-open-app {
+	border: 1.5px solid var(--rule);
+	color: var(--chalk-2);
+	margin-top: 14px;
+}
+
+.download .download-open-app:hover {
+	background: var(--rule-soft);
+	color: var(--chalk);
 }
 
 .download-run {
@@ -271,7 +295,7 @@ html[data-platform="windows"][data-architecture="x86"] .download .download-platf
    column under the other. A phone is narrower than the command: it breaks at the slash rather than
    hiding its end. */
 .download-command code {
-	color: var(--brand);
+	color: var(--chalk);
 	flex: 1 1 auto;
 	min-width: 0;
 	overflow-wrap: anywhere;
