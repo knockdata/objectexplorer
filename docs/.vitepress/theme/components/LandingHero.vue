@@ -124,7 +124,7 @@ const { translate } = useLanguage()
 	border: 0;
 	border-radius: 999px;
 	color: var(--brand);
-	corner-shape: squircle;
+	corner-shape: var(--pill-shape);
 	cursor: pointer;
 	display: inline-flex;
 	font-family: var(--landing-font);

@@ -19,6 +19,7 @@
 	--marker-pink: #ff79b8;
 	--marker-violet: #9d8cff;
 	--mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+	--pill-shape: superellipse(1.15); /* the pills' ends: nearly round, the curve still meeting the straight side smoothly (squircle is 2, round 1) */
 	/* about 80 characters a line: an average character is 0.47em of Inter and 0.46em of the system font */
 	--reading-width: 45em;
 	--rule: rgba(234, 241, 248, 0.14);

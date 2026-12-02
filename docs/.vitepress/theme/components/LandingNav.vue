@@ -172,7 +172,7 @@ onUnmounted(function () {
 	border: 0;
 	border-radius: 999px;
 	color: var(--brand);
-	corner-shape: squircle;
+	corner-shape: var(--pill-shape);
 	cursor: pointer;
 	font-size: 15px;
 	padding: 8px 16px;
@@ -208,7 +208,7 @@ onUnmounted(function () {
 /* the search is a pill as wide as its label and shortcut (on a phone the same, its icon in the middle) */
 .landing-nav .DocSearch-Button {
 	border-radius: 999px;
-	corner-shape: squircle;
+	corner-shape: var(--pill-shape);
 	width: 140px;
 }
 

@@ -97,7 +97,7 @@ onBeforeUnmount(function () {
 	></iframe>
 	<button v-else class="youtube-player-poster" type="button" @click="play" :aria-label="translate('Play the film')">
 		<img class="youtube-player" :src="withBase(poster)" alt="" />
-		<span class="youtube-player-play">
+		<span v-glass="'clear'" class="youtube-player-play">
 			<svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
 		</span>
 		<span v-if="!inChina" class="youtube-player-notice">Plays from YouTube; their privacy policy applies.</span>
@@ -124,12 +124,12 @@ onBeforeUnmount(function () {
 	width: 100%;
 }
 
-.youtube-player-play {
+.youtube-player-poster .youtube-player-play {
+	--glass-rim-base: rgb(77 255 159 / 0.6);
 	align-items: center;
-	background: var(--brand);
 	border-radius: 50%;
-	box-shadow: 0 0 0 10px var(--brand-soft), 0 18px 40px -16px var(--brand-glow);
-	color: var(--brand-text);
+	box-shadow: 0 18px 40px -16px var(--brand-glow);
+	color: var(--brand);
 	display: flex;
 	height: 66px;
 	justify-content: center;

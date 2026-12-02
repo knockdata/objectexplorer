@@ -191,9 +191,9 @@ html[data-platform="mac"][data-architecture="arm"] .download .download-platform-
 html[data-platform="mac"][data-architecture="x86"] .download .download-platform-mac .download-architecture-x86 .download-package:first-of-type,
 html[data-platform="windows"][data-architecture="arm"] .download .download-platform-windows .download-architecture-arm .download-package:first-of-type,
 html[data-platform="windows"][data-architecture="x86"] .download .download-platform-windows .download-architecture-x86 .download-package:first-of-type {
-	background: var(--brand);
+	background: var(--brand-soft);
 	border-color: var(--brand);
-	color: var(--brand-text);
+	color: var(--brand);
 	font-weight: 600;
 }
 
@@ -220,7 +220,7 @@ html[data-platform="windows"][data-architecture="x86"] .download .download-platf
 	border: 0;
 	border-radius: 999px;
 	box-sizing: border-box;
-	corner-shape: squircle;
+	corner-shape: var(--pill-shape);
 	display: flex;
 	font-size: 16px;
 	font-weight: 600;
