@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.4  —  2026-12-03
+### What's new
+- The words of a slide, chart, drawing, score or schematic can be selected, then asked about, explained, translated or copied
+- Record a GIF in the command palette records a window or a screen, to trim, crop and draw on before it is saved
+- A delete is asked right where you pressed it, and each kind of location has its own Confirm and Trash switches in Settings
+
+### All changes
+- a cloud location deletes its own way, and its Settings page lists its Trash with Put Back and Delete Forever
+- a file deleted from Google Drive goes to its trash
+- Disk Diagnose shows each disk with its containers and volumes, and a disk image can be ejected from it
+- a DjVu page's hidden text can be selected like a PDF's
+- Ask Claude about a text that holds a link can read that page
+- an installed web app loads the new version by itself when it comes back after a while
+- the web app's install dialog shows a description and screenshots
+- a window no longer stays stretched when the screen comes back from sleep
+- typing with a Chinese keyboard on a phone no longer puts a capital in the box
+
 ## v1.0.3  —  2026-12-02
 ### What's new
 - On a phone, ObjectExplorer can be added to the home screen as a web app, and its library shows how in each browser
