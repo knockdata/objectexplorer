@@ -19,7 +19,7 @@ What changed in each version. Every build is on the
 - a very long line of text no longer shows empty
 - after a download, Open shows the saved file
 - a list that drops down shows a small triangle, a sort a chevron
-- Call Rockie works on Windows
+- Call Rockie works on Windows, and from mainland China through our Hong Kong server
 - a running circuit's values, switches and signals stay on their own sheet, and a wire picked shows its voltage
 
 ## v1.0.4  —  2026-12-03
