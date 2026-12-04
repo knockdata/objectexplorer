@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.6  —  2026-12-04
+### What's new
+- Paste or drop a picture or a file on the Ask side bar: it is sent along with your question
+- A delete's question stands right under the row or item it asks about, also when asked from the context menu
+- While someone shares their screen in a call, the share takes the window and the side bars step aside until it ends
+
+### All changes
+- a call can be popped out while it records, and a Browser page keeps taking its clicks during a call
+- a call's steps show their time to the second
+- a file inside a zip in a cloud bucket opens on its table
+- a file seen while it was still being written is read again once its size changes
+- Office files that name their XML another way open
+- a headset that changes its sound format while recording no longer spoils the recording
+- a query that shows a column beside a count without GROUP BY says so, instead of a wrong answer
+- menu entries no longer break onto two lines at a large font size
+- the Text mode's button shows its icon
+
 ## v1.0.5  —  2026-12-04
 ### What's new
 - Press Space on a drawing, 3D model or data file in Finder or File Explorer's preview pane to see it without opening it
