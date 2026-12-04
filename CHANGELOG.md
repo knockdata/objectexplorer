@@ -4,6 +4,24 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.5  —  2026-12-04
+### What's new
+- Press Space on a drawing, 3D model or data file in Finder or File Explorer's preview pane to see it without opening it
+- A table shows each column's type under its name, and a click changes it: the choice is kept for the file
+- XML files open laid out one element a line, and Format Document tidies a JSON or XML file
+- Signals can be set on a running circuit's pins: Low, High, Steady, Sine or Square, changed while it runs
+
+### All changes
+- a file changed by another program while it is open reopens by itself, and a note says so
+- a file inside a zip or a workbook can be downloaded as itself or in another format
+- a zip, workbook or deck inside a zip lists its parts, each opening as itself
+- Excel files written by .NET programs open their sheets
+- a very long line of text no longer shows empty
+- after a download, Open shows the saved file
+- a list that drops down shows a small triangle, a sort a chevron
+- Call Rockie works on Windows
+- a running circuit's values, switches and signals stay on their own sheet, and a wire picked shows its voltage
+
 ## v1.0.4  —  2026-12-03
 ### What's new
 - The words of a slide, chart, drawing, score or schematic can be selected, then asked about, explained, translated or copied
