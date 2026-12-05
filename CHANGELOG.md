@@ -4,6 +4,19 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.7  —  2026-12-05
+### What's new
+- Double click selects a word and triple click a line in text and code files
+- Large tables open their column summaries without stopping the window, and remember them for the next time
+- A camera that does not open in a call says why and where to allow it, instead of an empty circle
+
+### All changes
+- a PDF zoomed in no longer keeps every page's picture in memory
+- the search index leaves ~/Library alone and stops asking again for folders the system refused
+- a sheet shown again, or a column sorted again, opens at once instead of being read again
+- a MATLAB, FITS or volume sheet pages quickly through millions of rows
+- a click in a web page shown full screen lands where it is pressed
+
 ## v1.0.6  —  2026-12-04
 ### What's new
 - Paste or drop a picture or a file on the Ask side bar: it is sent along with your question
