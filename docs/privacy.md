@@ -32,12 +32,11 @@ assistant's own program or address, under its own terms. [Translate](/agents/tra
 same with the word you selected and the sentence around it. It happens only when you pick it, and
 only to the one you picked.
 
-**What you translate on iPhone and iPad.** QLingo's Translate sends the word you
-selected and the sentence around it to objectexplorer.com, which asks Anthropic's Claude for the
-answer and sends it back. Its Fill sends the topic you typed, your languages and your latest ten
-cards with their sentences, so Claude picks new words at your level. Nothing else of your files
-goes, and only when you pick Translate or Fill. objectexplorer.com keeps neither the words
-nor the answer: only how much of this install's translation credit was spent. Anthropic handles them under its
+**What you translate or explain on iPhone and iPad.** Translate and Explain, in the menu of
+text you selected, send that text and the sentence around it, with your languages, to
+objectexplorer.com, which asks Anthropic's Claude for the translation or the explanation and
+sends it back. Nothing else of your files goes, and only when you pick Translate or Explain.
+objectexplorer.com keeps neither the text nor the answer: only how much of this install's translation credit was spent. Anthropic handles them under its
 [commercial terms](https://www.anthropic.com/legal/commercial-terms), which do not let it train on them.
 
 **The web pages you open.** The [Browser](/explore/browser) loads the pages you go to, as any
@@ -77,7 +76,7 @@ data or a path on this machine, except a file you send us yourself.
 | Google: your picture                          | whenever the account icon shows it, after you signed in with Google         |
 | Let's Encrypt: a certificate for your domain  | a server started with `tls=auto`, at its first start and before it runs out |
 | objectexplorer.com: anonymous usage counts    | on iOS, once a day, only after you said yes                                 |
-| objectexplorer.com, then Claude: a translation | on iOS, each time you pick Translate or Fill in QLingo (above)            |
+| objectexplorer.com, then Claude: a translation | on iOS, each time you pick Translate or Explain on selected text (above) |
 
 **Usage reporting is opt-in, on iOS only.** The iOS app asks once at its first start whether it
 may send anonymous counts, and once more later; it sends nothing until you say yes. A yes sends,

@@ -23,7 +23,7 @@ ObjectExplorer 是运行在你自己电脑上的一个原生程序。每一种�
 
 **你向助手提的问题。** 文件菜单中的**询问…（Ask…）**会把文件交给你选的助手——Claude、ChatGPT、Gemini，或在本机运行的助手，例如 Ollama——通过该助手自己的程序或地址，适用它自己的条款。[翻译](/agents/translate)对你选中的词及其所在的句子做同样的事。只有当你选择时才会发生，而且只发给你选的那一个。
 
-**你在 iPhone 和 iPad 上翻译的内容。** QLingo 的“翻译”会把你选中的文字及其所在的句子发送到 objectexplorer.com，由它请 Anthropic 的 Claude 给出回答并传回。它的“填充”会发送你输入的主题、你的语言，以及你最近的十张卡片和它们的句子，好让 Claude 按你的水平挑选新词。你文件的其他内容都不会发送，而且只在你选择“翻译”或“填充”时发生。objectexplorer.com 不保存这些文字，也不保存回答：只记录这台设备用掉了多少翻译额度。Anthropic 按其[商业条款](https://www.anthropic.com/legal/commercial-terms)处理这些内容，条款不允许它用这些内容训练模型。
+**你在 iPhone 和 iPad 上翻译或解释的内容。** 选中文字后菜单中的“翻译”和“解释”会把这段文字及其所在的句子，连同你的语言，发送到 objectexplorer.com，由它请 Anthropic 的 Claude 给出翻译或解释并传回。你文件的其他内容都不会发送，而且只在你选择“翻译”或“解释”时发生。objectexplorer.com 不保存这些文字，也不保存回答：只记录这台设备用掉了多少翻译额度。Anthropic 按其[商业条款](https://www.anthropic.com/legal/commercial-terms)处理这些内容，条款不允许它用这些内容训练模型。
 
 **你打开的网页。** [浏览器](/explore/browser)会像任何浏览器一样加载你访问的页面，在地址栏中输入的文字会用 Google 搜索，或用你在设置中选择的搜索引擎。你关注的[英雄（Heroes）](/explore/heroes)会从你给它们的链接中读取：他们博客的订阅源、YouTube、GitHub、Mastodon、Bluesky、Hacker News（通过 Algolia 的搜索）、Reddit 或 Medium，每个至多隔一段时间请求一次，并且只在英雄面板显示时或你按下刷新时才请求。在 Mac 上，X 或 LinkedIn 的链接通过浏览器自己对该网站的登录，在你看不到的页面中读取。
 
@@ -49,7 +49,7 @@ ObjectExplorer 是运行在你自己电脑上的一个原生程序。每一种�
 | Google：你的头像                          | 在你用 Google 登录之后，账号图标每次显示它时                  |
 | Let's Encrypt：你的域名的证书             | 以 `tls=auto` 启动的服务器，在首次启动时以及证书到期之前      |
 | objectexplorer.com：匿名使用计数          | 在 iOS 上，每天一次，仅在你同意之后                           |
-| objectexplorer.com，再到 Claude：一次翻译 | 在 iOS 上，每次你在 QLingo 中选择“翻译”或“填充”时（见上文）    |
+| objectexplorer.com，再到 Claude：一次翻译 | 在 iOS 上，每次你对选中的文字选择“翻译”或“解释”时（见上文）    |
 
 **使用情况上报需要你主动开启，仅限 iOS。** iOS 应用在第一次启动时会问一次是否可以发送匿名计数，之后还会再问一次；在你说“是”之前不会发送任何东西。说“是”之后，每天会发送一次前几天打开过的文件种类（它们的扩展名、大小范围、打开了多久）：绝不包含名称、路径、内容，也不包含任何能说明是谁或哪台设备发送的信息。你的回答是系统“设置”应用中 ObjectExplorer 页面里的一个开关，可以随时关闭。桌面应用不会发送你打开了什么的计数：只有上文所说的、在你允许之后每天一行的所运行版本。所有应用都没有崩溃报告。应用对自身的测量——每个文件花了多长时间打开，内存由什么构成——都保留在 `~/.objectexplorer` 中。
 
