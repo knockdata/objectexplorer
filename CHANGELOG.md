@@ -4,6 +4,15 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.8  —  2026-12-06
+### What's new
+- A CSV of dates with open, high, low and close prices opens as candles: zoom and pan along time, with the volume, its profile and the news of each day beside them
+- On iPhone, ••• opens Settings, one page per choice, with Invite Friend and its gems
+
+### All changes
+- on iPhone, selected text offers Copy, Translate and Explain, the rest under More
+- on iPhone, the Translate and Explain sheets are as high as what they show
+
 ## v1.0.7  —  2026-12-05
 ### What's new
 - Double click selects a word and triple click a line in text and code files
