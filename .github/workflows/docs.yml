@@ -19,16 +19,14 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Built and deployed in two jobs, as GitHub's own Pages workflow: deploy-pages looking for the
+# artifact in the job that just uploaded it found none (v1.0.6, v1.0.9: "No artifacts named
+# github-pages"), and a rerun of that one job uploaded a second and found two.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
       contents: read
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -46,5 +44,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
