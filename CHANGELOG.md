@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.9  —  2026-12-08
+### What's new
+- A column's header filters the table: pick its values with their counts, search them, clear them
+- The Browser keeps a list of its downloads, opened from the download bar or the toolbar
+- Ask lets you choose how an agent reaches your files: directly, through oe or through MCP
+
+### All changes
+- a column of up to twelve values shows each of them in its summary bar
+- a filtered column's plot sums up only the rows it keeps
+- a Windows drive lists its folders even when it holds system files that cannot be opened
+- Go to File opens a path typed in it, and paths in an agent's answer open with a click
+- the Application Log adds new lines at its end instead of opening again
+- a tap on a map, a diagram or a slide hides the file's bars again
+- a popover above a Browser page shows whole, with its rounded corners
+- on iPhone and iPad, the Translate and Explain sheets are as high as what they show, and Settings has a Pro row
+- on iPhone, the version is on the app's page in the Settings app
+
 ## v1.0.8  —  2026-12-06
 ### What's new
 - A CSV of dates with open, high, low and close prices opens as candles: zoom and pan along time, with the volume, its profile and the news of each day beside them
