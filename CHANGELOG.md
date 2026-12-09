@@ -4,6 +4,20 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.10  —  2026-12-09
+### What's new
+- Print… in the File menu, a tab's … and the tree's menu prints a PDF, or any file as its PDF, through the system's print panel
+- Search indexes a large folder with far less memory
+
+### All changes
+- the toolbar folds its buttons into its … only as far as the path needs, and unfolds when there is room again
+- the tab list a tab row opens is no longer drawn under the toolbar
+- search results keep their scroll and hover as new results come in
+- Settings → Passwords is offered only where the Browser is, and says what the master password opens
+- a call hides a circle whose camera gives no picture
+- a dialog's buttons stand at its right
+- in mainland China, Baidu is the search engine to start with
+
 ## v1.0.9  —  2026-12-08
 ### What's new
 - A column's header filters the table: pick its values with their counts, search them, clear them
