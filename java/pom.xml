@@ -11,7 +11,7 @@
 
 	<groupId>com.objectexplorer</groupId>
 	<artifactId>objectexplorer-spark</artifactId>
-	<version>1.0.12</version>
+	<version>1.0.0</version>
 	<packaging>jar</packaging>
 	<name>ObjectExplorer for Apache Spark</name>
 	<description>A Spark catalog that reads any file ObjectExplorer opens (a workbook's sheet, a CSV inside a zip, an SPSS survey, a database file's table) on S3, Google Cloud Storage, Azure or a local disk as a Spark SQL table.</description>
@@ -85,8 +85,8 @@
 	<!--
 		mvn -P release deploy: the jar with its sources, javadoc and GPG signatures, sent to Maven
 		Central as one bundle and published at once (autoPublish), the build waiting until Central says
-		published. The version is the app's (one version everywhere), set here by hand with the release
-		notes; foldone's tools/publish-release.sh runs java/publish.sh. It checks what it needs first.
+		published. The jar has its own version, raised here by hand only when java/ changes: foldone's
+		tools/publish-release.sh runs java/publish.sh only for a version Central does not have yet. It checks what it needs first.
 	-->
 	<profiles>
 		<profile>
