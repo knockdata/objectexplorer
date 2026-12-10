@@ -4,6 +4,16 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.12  —  2026-12-10
+### What's new
+- Python: pip install objectexplorer, then read any table ObjectExplorer opens as Arrow, a document as data, a page as HTML
+- Windows: Tools → Apps shows what is installed and what starts by itself, and removes a program with everything it left behind
+
+### All changes
+- objectexplorer read writes CSV or JSON as well as Arrow, and objectexplorer parse and render give a file as data or as HTML
+- a column of whole numbers is summarized as a bar per value, or as ranges named by the values they hold
+- on Windows, the divider beside a Browser page can be dragged again
+
 ## v1.0.11  —  2026-12-10
 ### What's new
 - Apache Spark reads every file ObjectExplorer opens, on S3, Google Cloud Storage, Azure or your disk: add the package com.objectexplorer:objectexplorer-spark and query a workbook's sheet or a CSV inside a zip with Spark SQL
