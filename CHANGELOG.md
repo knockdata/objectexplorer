@@ -4,6 +4,22 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.13  —  2026-12-10
+### What's new
+- Markdown with live values: a link such as [5](#apples=1..10) becomes a number you drag with ⌘ held, and every value worked out from it follows
+- A drums block in Markdown plays its patterns on a recorded drum kit, shown as a grid or as a drum sheet
+- A Browser page prints whole or only the part you pick, and Convert Part… saves that part as a PDF or a web page
+
+### All changes
+- the Browser's tab menu has Close All Tabs
+- a download's bar closes once you open the file
+- Find in Page looks like the app's other search fields
+- a card over a Browser page, such as a word's translation, shows its edge whole on the Mac
+- a file another program changed is reopened with a note in the status bar
+- a table column's divider no longer lights up when hovered or dragged
+- the drum kit's kick thumps instead of ringing
+- QLingo opens by itself when the computer is idle only after a time you pick (1, 5, 15 or 30 minutes)
+
 ## v1.0.12  —  2026-12-10
 ### What's new
 - Python: pip install objectexplorer, then read any table ObjectExplorer opens as Arrow, a document as data, a page as HTML
