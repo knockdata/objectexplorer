@@ -2,7 +2,7 @@
 
 A folder on this machine is a root like any bucket: pick it in **Settings → Local folder** with
 **Add Folder…**, or **Local Folder…** under the **+** in the side bar's header, and it appears in
-the tree, on any disk or mounted volume. From the command line, `oe folder add ~/data` does the same.
+the tree, on any disk or mounted volume. From the command line, `objectexplorer folder add ~/data` does the same.
 
 Local roots are what make the [copy and move](/explore/file-management) story complete — a prefix
 dragged from S3 onto a local root streams through your machine and lands as files, and the other

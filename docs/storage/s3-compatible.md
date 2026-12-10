@@ -20,7 +20,7 @@ digits, and not `s3`, `gs`, `az` or `file`. The key pair may be left empty for a
 anonymous requests, or written into the URL as `http://key:secret@host:9000`. Its buckets are then
 under **Locations**, in a row named after it, each with a tick. **Forget this sign-in** removes it.
 
-From the command line, `oe signin s3 minio --endpoint http://localhost:9000` does the same, reading
+From the command line, `objectexplorer signin s3 minio --endpoint http://localhost:9000` does the same, reading
 the key pair from the input (`--anonymous` keeps none).
 
 Requests are signed exactly as S3's are, in path style against your endpoint, with the region

@@ -36,3 +36,5 @@ promo/preview/
 # carries it; promo/CREDITS.md says where to get it
 promo/music/mrclaps-*.mp3
 RELEASENOTE.md
+# the Spark jar's build output (java/pom.xml)
+java/target/

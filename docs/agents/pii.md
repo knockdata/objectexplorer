@@ -4,7 +4,7 @@
 
 <img src="/screenshot/pii-rules.png" alt="Settings → PII: column rules, one each of Token, Mask, Hash, Drop and FPE, and the full-text rules under them, every rule with a sample as it is and as it goes">
 
-One set of rules protects two audiences: **an agent reading over MCP or the `oe` command line**, and
+One set of rules protects two audiences: **an agent reading over MCP or the `objectexplorer` command line**, and
 **a person opening a [share link](/explore/share)**. Both are data leaving this machine, and both go through the same
 code in the app's own server, reading the same two lists from the same file,
 `~/.objectexplorer/settings/mcp.yaml`. Someone who decides once that `email` is never shared plainly has
@@ -15,7 +15,7 @@ An agent you [ask](/agents/ask) about a bucket, or about a local folder ticked *
 PII** in Settings → Locations → Local folder, is the first audience too: it starts in an empty folder
 of its own and reads every file through the MCP server, under these rules.
 
-|                           | An agent over MCP or `oe`                          | A person with a share link                                   |
+|                           | An agent over MCP or `objectexplorer`              | A person with a share link                                   |
 |---------------------------|----------------------------------------------------|--------------------------------------------------------------|
 | **Which rules**           | both lists, on every call                          | both lists, on every share                                   |
 | **Who can loosen one**    | nobody — no call can ask for less                  | the sender, one column at a time, for that one share         |
@@ -92,8 +92,8 @@ in the vault: it shows the type and a digest, `<EMAIL_bdd8e64f>`, where an agent
 machine: the system asks for the login first (Touch ID or the password on macOS), and every ask —
 answered or not — is a line in `~/.objectexplorer/log/mcp/reveal.ndjson`, with the token, who asked and
 what the login said, never the value. Windows and Linux cannot ask for the login yet, so there
-nothing is revealed. On the command line the same is `oe pii reveal '<PERSON_17>'`, and
-`oe pii reveals` lists the asks ([the command line](/reference/command-line#revealing-a-pseudonym)).
+nothing is revealed. On the command line the same is `objectexplorer pii reveal '<PERSON_17>'`, and
+`objectexplorer pii reveals` lists the asks ([the command line](/reference/command-line#revealing-a-pseudonym)).
 
 ## Where the key lives
 
@@ -153,7 +153,7 @@ That is why a root holding raw exports is a place for an
 
 ## Where the rules do not apply
 
-They guard what leaves this machine for someone else: an agent over MCP or `oe`, and a share. They
+They guard what leaves this machine for someone else: an agent over MCP or `objectexplorer`, and a share. They
 do not touch:
 
 - your files, and what this app shows you — nothing is changed on disk;

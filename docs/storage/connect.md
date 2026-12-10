@@ -60,14 +60,14 @@ the tree and leaves the folder itself alone. A cloud file that cannot be read sa
 
 ## From the command line
 
-`oe` does what the panes do, without a window:
+`objectexplorer` does what the panes do, without a window:
 
 ```
-oe signin aws                       an access key, read from the input or --file
-oe signin google --browser          Sign in with Google, through gcloud
-oe signin microsoft --browser       Sign in with Microsoft
-oe signin s3 minio --endpoint http://localhost:9000
-oe folder add s3://reports          a bucket or folder added to the tree
+objectexplorer signin aws                       an access key, read from the input or --file
+objectexplorer signin google --browser          Sign in with Google, through gcloud
+objectexplorer signin microsoft --browser       Sign in with Microsoft
+objectexplorer signin s3 minio --endpoint http://localhost:9000
+objectexplorer folder add s3://reports          a bucket or folder added to the tree
 ```
 
 A key is never taken from the command line itself: type or paste it, or name a file. An open window
@@ -75,7 +75,7 @@ picks the change up.
 
 ## Who can add a connection
 
-Signing in, adding a key and adding a root happen only on the machine the app runs on, or with `oe`.
+Signing in, adding a key and adding a root happen only on the machine the app runs on, or with `objectexplorer`.
 When the app serves other people — a server they reach in their browser, or a desktop started with
 `connect=<server address>` — their pages have no Connections, and a remote signed-in user sees only the
 roots the owner turned on in **Settings → Admin → Other machines**. A request counts as local only

@@ -39,8 +39,8 @@ files it can do.
 The same copy from a terminal:
 
 ```sh
-oe anonymize customers.csv          # customers.anonymized.csv beside it
-oe anonymize customers.csv out.csv
+objectexplorer anonymize customers.csv          # customers.anonymized.csv beside it
+objectexplorer anonymize customers.csv out.csv
 ```
 
 See [the command line](/reference/command-line#working-on-files).

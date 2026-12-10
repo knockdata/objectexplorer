@@ -4,6 +4,17 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.11  —  2026-12-10
+### What's new
+- Apache Spark reads every file ObjectExplorer opens, on S3, Google Cloud Storage, Azure or your disk: add the package com.objectexplorer:objectexplorer-spark and query a workbook's sheet or a CSV inside a zip with Spark SQL
+- The command line is called objectexplorer; oe still works
+
+### All changes
+- a CSV column of dates with times is read as timestamps
+- a notebook's Python cell calls ObjectExplorer through objectexplorer; oe still works
+- an agent reads its token from OBJECTEXPLORER_TOKEN; OE_TOKEN still works
+- Safari at a large font no longer shows a stray horizontal scroll bar
+
 ## v1.0.10  —  2026-12-09
 ### What's new
 - Print… in the File menu, a tab's … and the tree's menu prints a PDF, or any file as its PDF, through the system's print panel

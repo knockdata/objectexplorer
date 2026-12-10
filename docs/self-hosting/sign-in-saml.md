@@ -17,15 +17,15 @@ Type your server's domain, and the commands and addresses on this page use it.
 
 <DomainInput />
 
-Everything is done on the server, as the account that runs it, with `oe` (or `objectexplorer`
-followed by the same words). It writes into the server's
+Everything is done on the server, as the account that runs it, with `objectexplorer`
+followed by the command's words. It writes into the server's
 [config](/self-hosting/#the-config-file), `~/.objectexplorer/settings/server.json`, or the file given with
 `config=`.
 
 ### 1. The addresses to register
 
 ```sh
-oe sso show domain=oe.example.com
+objectexplorer sso show domain=oe.example.com
 ```
 
 prints the addresses the identity provider asks for:
@@ -67,7 +67,7 @@ Someone added later to an assigned group can sign in straight away.
 ### 4. Save it
 
 ```sh
-oe sso saml metadata=<metadata URL> label=Okta
+objectexplorer sso saml metadata=<metadata URL> label=Okta
 ```
 
 `metadata` is the URL, or a downloaded metadata file. A URL is read again each time the server
@@ -84,7 +84,7 @@ objectexplorer host=0.0.0.0 https_port=443 http_port=80 domain=oe.example.com tl
 
 The certificate for `tls=auto` is on [domain and certificate](/self-hosting/domain-and-certificate).
 
-`oe sso show` prints what is saved. Every change is a line in the
+`objectexplorer sso show` prints what is saved. Every change is a line in the
 [audit log](/self-hosting/#the-audit-log), with the account that ran it.
 
 ## Sessions

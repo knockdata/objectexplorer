@@ -22,7 +22,7 @@ from a terminal, which serves the app to your browser — and only from that ser
 3. Start the server and open its sign-in page on the same machine, `http://127.0.0.1:9421/server`.
    Under **Drives**, click **link** beside Dropbox and approve the app in the browser.
 
-Add it to the tree with `oe folder add dropbox://` on the server's machine, or a folder below it
+Add it to the tree with `objectexplorer folder add dropbox://` on the server's machine, or a folder below it
 such as `dropbox://Reports`. Every client of the server then reads that Dropbox account, within the
 roots the owner shares. The link's refresh token is kept in the system keychain, never in a file, so it survives a restart.
 

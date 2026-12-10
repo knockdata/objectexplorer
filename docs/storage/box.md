@@ -23,7 +23,7 @@ terminal, which serves the app to your browser — and only from that server's o
 3. Start the server and open its sign-in page on the same machine, `http://127.0.0.1:9421/server`.
    Under **Drives**, click **link** beside Box and approve the app in the browser.
 
-Add it to the tree with `oe folder add box://` on the server's machine, or a folder below it such
+Add it to the tree with `objectexplorer folder add box://` on the server's machine, or a folder below it such
 as `box://Reports`. Every client of the server then reads that Box account, within the roots the
 owner shares.
 

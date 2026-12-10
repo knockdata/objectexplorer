@@ -23,7 +23,7 @@ browser — and only from that server's own machine:
 3. Start the server and open its sign-in page on the same machine, `http://127.0.0.1:9421/server`.
    Under **Drives**, click **link** beside Google Drive and sign in with Google.
 
-Add it to the tree with `oe folder add gdrive://` on the server's machine, or a folder below it.
+Add it to the tree with `objectexplorer folder add gdrive://` on the server's machine, or a folder below it.
 Every client of the server then reads it, within the roots the owner shares.
 The link's refresh token is kept in the system keychain, never in a file, so it survives a restart.
 

@@ -25,7 +25,7 @@ app to your browser — and only from that server's own machine:
    Under **Drives**, click **link** beside OneDrive / SharePoint and sign in with Microsoft.
 
 The sign-in goes to the `common` tenant unless the entry names a `tenant_id`. Add the drive to the
-tree with `oe folder add onedrive://` on the server's machine, or a folder below it. Every client of
+tree with `objectexplorer folder add onedrive://` on the server's machine, or a folder below it. Every client of
 the server then reads it, within the roots the owner shares.
 The link's refresh token is kept in the system keychain, never in a file, so it survives a restart.
 

@@ -134,7 +134,7 @@ Ask for the licence with the domain in it, then install it on the server, as the
 it:
 
 ```sh
-oe licence /path/to/licence.txt
+objectexplorer licence /path/to/licence.txt
 ```
 
 See [installing a licence](/self-hosting/#installing-a-licence).

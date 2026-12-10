@@ -65,7 +65,7 @@ end of the app's log, encrypted so only we can read it. When the steps that led 
 send the recording:
 
 ```sh
-oe replay export ~/.objectexplorer/log/replay/2026-10-11T17-36-44.166Z.replay session.replay
+objectexplorer replay export ~/.objectexplorer/log/replay/2026-10-11T17-36-44.166Z.replay session.replay
 ```
 
 writes a decrypted copy, `session.replay`, that plays on any computer. It is written on this

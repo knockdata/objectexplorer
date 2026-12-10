@@ -149,11 +149,11 @@ A server signs people in when its config has any of these:
 | `saml`   | anyone your identity provider lets in, by SAML 2.0 — see [sign-in with SAML](/self-hosting/sign-in-saml)       |
 | `tokens` | a desktop window or a script holding one of the fixed tokens you wrote down                                    |
 
-`oe sso` writes `oidc` and `saml` into the config for you, and keeps the OIDC client secret in the
+`objectexplorer sso` writes `oidc` and `saml` into the config for you, and keeps the OIDC client secret in the
 system keychain rather than in the file. The server reads the sign-in when it starts.
 
 ```sh
-oe sso show domain=oe.example.com     # what is saved, and the addresses to register
+objectexplorer sso show domain=oe.example.com     # what is saved, and the addresses to register
 ```
 
 Fixed tokens are written into the config by hand, each with the email it stands for:
@@ -277,9 +277,9 @@ Set it on the server, in **Settings → Admin → Other machines**: a tick for e
 and **Run Python cells** and **Add and fetch web sources**. Or on its command line:
 
 ```sh
-oe settings set server.roots /data/shared s3://lake
-oe settings set server.remote_python true
-oe settings set server.remote_web false
+objectexplorer settings set server.roots /data/shared s3://lake
+objectexplorer settings set server.remote_python true
+objectexplorer settings set server.remote_web false
 ```
 
 Both write the config file, and a running server reads it again when it changes.
@@ -309,7 +309,7 @@ true` in its config runs a 14-day trial from the first time it starts.
 On the server, as the account that runs it:
 
 ```sh
-oe licence /path/to/licence.txt
+objectexplorer licence /path/to/licence.txt
 ```
 
 The text of the licence works too, in place of the path, and so does `licence=` at start. The licence
@@ -321,7 +321,7 @@ that `domain=`.
 A server that signs people in, or an enterprise one, writes one line per event to
 `~/.objectexplorer/log/audit/<date>.ndjson`: sign-ins (and failed ones, with the reason), sign-outs,
 uploads, copies and deletes (a rename is a copy and a delete), agent calls, changes to its
-configuration (including the account that ran `oe sso`), updates, rollbacks and licences.
+configuration (including the account that ran `objectexplorer sso`), updates, rollbacks and licences.
 
 ```json
 {"ts":"2026-09-25T09:12:03.411Z","actor":{"email":"rock@example.com"},"ip":"10.0.0.7","action":"file.copy","target":"s3://sales/2026/q3.parquet","outcome":"ok","detail":{"to":"s3://sales/2026/q3-final.parquet"}}
@@ -338,19 +338,19 @@ shows the commands. Each version is installed beside the others, so going back i
 
 | Command             | What it does                                                                      |
 |---------------------|-----------------------------------------------------------------------------------|
-| `oe check`          | this copy, the version in use, what is installed and the latest release           |
-| `oe upgrade`        | downloads the latest release, checks its sha256, installs it and makes it current |
-| `oe upgrade 0.9.1`  | the same, for one version                                                         |
-| `oe rollback`       | back to the newest installed version older than the one in use                    |
-| `oe rollback 0.9.0` | back to that version, which must be installed                                     |
-| `oe versions`       | every installed version, the one in use marked `*`                                |
+| `objectexplorer check`          | this copy, the version in use, what is installed and the latest release           |
+| `objectexplorer upgrade`        | downloads the latest release, checks its sha256, installs it and makes it current |
+| `objectexplorer upgrade 0.9.1`  | the same, for one version                                                         |
+| `objectexplorer rollback`       | back to the newest installed version older than the one in use                    |
+| `objectexplorer rollback 0.9.0` | back to that version, which must be installed                                     |
+| `objectexplorer versions`       | every installed version, the one in use marked `*`                                |
 
 Versions go in `~/.objectexplorer/versions/<version>/`, and `~/.objectexplorer/current` points at
 the one in use. Point your service at `current`, so that after `upgrade` or `rollback` a restart is
 all it takes:
 
 ```sh
-oe upgrade && sudo systemctl restart objectexplorer
+objectexplorer upgrade && sudo systemctl restart objectexplorer
 ```
 
 An upgrade, a rollback and a licence are lines in the audit log, with the account that ran them.

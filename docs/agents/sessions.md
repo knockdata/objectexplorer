@@ -70,7 +70,7 @@ that is what removing the rule is.
 ## The session list
 
 **Settings → MCP sessions** — one row per session, newest first, whether the agent came in over MCP
-or through the `oe` command line.
+or through the `objectexplorer` command line.
 
 ```
 Agent        Started              Calls   Data   Denied

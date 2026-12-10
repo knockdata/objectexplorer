@@ -255,6 +255,7 @@ export default defineConfig({
 					{ text: "Charts", link: "/analyze/charts" },
 					{ text: "Models", link: "/analyze/model" },
 					{ text: "Data lake tables", link: "/analyze/lake" },
+					{ text: "Apache Spark", link: "/analyze/spark" },
 					{ text: "Airflow and dbt pipelines", link: "/analyze/pipelines" },
 					{ text: "Cloud Logging", link: "/analyze/logging" },
 					{ text: "Writing", link: "/analyze/writing" },

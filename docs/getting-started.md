@@ -21,8 +21,8 @@ Open the `.dmg` and drag ObjectExplorer to the Applications folder beside it, as
 app is signed with a Developer ID and notarized, so it opens on the first double-click. It needs
 macOS 11 Big Sur or later, on Apple silicon or Intel.
 
-The `.tar.gz` is the command line alone, one file `objectexplorer` beside `oe`, its short name. Put
-both somewhere on your PATH.
+The `.tar.gz` is the command line alone, one file `objectexplorer`. Put
+it somewhere on your PATH.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Open the signed `.msix` and Windows installs it: a Start menu entry, an icon, an
 *Add or remove programs* that uninstalls cleanly. SmartScreen may still show a notice the first time.
 
 The portable `.zip` runs where you unpack it, with nothing installed: `ObjectExplorer.exe` is the
-window, `ObjectExplorer.com` beside it is the command line, and `oe.exe` is the short name.
+window, `ObjectExplorer.com` beside it is the command line.
 
 ### Linux
 
@@ -47,7 +47,7 @@ To have it in the application menu, for your user alone, with no root and no ins
 
 ```sh
 mkdir -p ~/.local/bin ~/.local/share
-cp -P objectexplorer oe objectexplorer.install.json ~/.local/bin/
+cp -P objectexplorer objectexplorer.install.json ~/.local/bin/
 cp -R share/. ~/.local/share/
 ```
 
@@ -59,7 +59,7 @@ it, delete those files again. The `README.txt` in the archive says the same.
 On macOS and Linux:
 
 ```sh
-brew install knockdata/tap/objectexplorer              # the command line, and oe
+brew install knockdata/tap/objectexplorer              # the command line
 brew install --cask knockdata/tap/objectexplorer-app   # the desktop app (macOS)
 ```
 

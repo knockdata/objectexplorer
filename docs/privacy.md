@@ -107,7 +107,7 @@ can be played back after something went wrong. Only the last 20 are kept, and ne
 in all, in `~/.objectexplorer/log/replay`; nothing of it is sent anywhere. Each file is encrypted with a
 key kept in your system's keychain (made the first time, never shown), so what you typed cannot be
 read from the file, by another program or from a copy of your disk. To give a session to someone,
-for a bug report, `oe replay export <file> <out>` writes a readable copy; it holds what you typed,
+for a bug report, `objectexplorer replay export <file> <out>` writes a readable copy; it holds what you typed,
 so look at it first. Start with `record=false` to record nothing — see
 [recording a session](/reference/session-recording). The browser version records nothing.
 

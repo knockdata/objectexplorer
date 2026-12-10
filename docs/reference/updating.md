@@ -63,9 +63,9 @@ A server that signs people in never updates itself from a window. Its owner upda
 server, with versions installed side by side so going back is one command:
 
 ```sh
-oe check      # this copy, the version in use, what is installed, the latest
-oe upgrade    # install the latest and make it current
-oe rollback   # back to the version before
+objectexplorer check      # this copy, the version in use, what is installed, the latest
+objectexplorer upgrade    # install the latest and make it current
+objectexplorer rollback   # back to the version before
 ```
 
 See [updating a server](/self-hosting/#updating-an-enterprise-server).

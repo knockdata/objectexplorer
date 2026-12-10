@@ -18,15 +18,15 @@ Type your server's domain, and the commands and addresses on this page use it.
 
 <DomainInput />
 
-Everything is done on the server, as the account that runs it, with `oe` (or `objectexplorer`
-followed by the same words). It writes into the server's
+Everything is done on the server, as the account that runs it, with `objectexplorer`
+followed by the command's words. It writes into the server's
 [config](/self-hosting/#the-config-file), `~/.objectexplorer/settings/server.json`, or the file given with
 `config=`.
 
 ### 1. The addresses to register
 
 ```sh
-oe sso show domain=oe.example.com
+objectexplorer sso show domain=oe.example.com
 ```
 
 prints the addresses the identity provider asks for:
@@ -69,7 +69,7 @@ makes no difference.
 ### 4. Save it
 
 ```sh
-oe sso oidc issuer=https://integrator-1234567.okta.com client_id=<client id> label=Okta
+objectexplorer sso oidc issuer=https://integrator-1234567.okta.com client_id=<client id> label=Okta
 ```
 
 The client secret is asked for: paste it, then Ctrl-D, or give it as a file with `--file`. It is
@@ -99,8 +99,8 @@ objectexplorer host=0.0.0.0 https_port=443 http_port=80 domain=oe.example.com tl
 
 The certificate for `tls=auto` is on [domain and certificate](/self-hosting/domain-and-certificate).
 
-To change the identity provider, or a secret that has been rotated, run `oe sso oidc` again and
-restart. `oe sso show` prints what is saved. Every change is a line in the
+To change the identity provider, or a secret that has been rotated, run `objectexplorer sso oidc` again and
+restart. `objectexplorer sso show` prints what is saved. Every change is a line in the
 [audit log](/self-hosting/#the-audit-log), with the account that ran it.
 
 ## Sessions

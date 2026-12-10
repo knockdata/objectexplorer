@@ -32,7 +32,7 @@ next one and `⇧Enter` back.
 - **Help: Share Application Log for Debugging** — the end of the app's log, sent the same way;
 - **Help: Check for Updates** — asks now whether a newer version is out, see
   [updating](/reference/updating);
-- **Shell Command: Install 'oe' command in PATH** — see [the command line](/reference/command-line);
+- **Shell Command** — puts the command line on your PATH — see [the command line](/reference/command-line);
 - **Toggle Theme**, **Add Folder…**, **Add a location**, **View: Hidden Objects**, **View: Deleted Objects**,
   **File: Copy Path** and **Reveal in Finder** (Show in File Explorer on Windows).
 

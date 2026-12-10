@@ -1,6 +1,6 @@
 # Python
 
-<img src="/screenshot/notebook-python.png" alt="A Python cell: pandas reading oe.path of an object in a bucket, its session and venv under it, and the DataFrame it returned as a grid">
+<img src="/screenshot/notebook-python.png" alt="A Python cell: pandas reading objectexplorer.path of an object in a bucket, its session and venv under it, and the DataFrame it returned as a grid">
 
 A **Python** cell runs real Python — in a real interpreter, in a virtual environment you made, with
 pandas or polars or whatever else you installed. It sits in the same notebook as the SQL and the
@@ -9,7 +9,7 @@ chart, and what it returns flows into the cells below it.
 ```python
 import pandas as pd
 
-frame = pd.read_parquet(oe.path("s3://sales-eu/orders/2026-08-24.parquet"))
+frame = pd.read_parquet(objectexplorer.path("s3://sales-eu/orders/2026-08-24.parquet"))
 frame.groupby("region")["amount"].sum().sort_values(ascending=False)
 ```
 
@@ -19,39 +19,39 @@ comes back as a picture, anything else as its `repr`. Whatever you print along t
 the info icon in the cell's toolbar.
 
 A Python cell does not read the rows of the cell above it: the session is a separate process, and it
-reaches the data through `oe`. When the notebook's file is on this machine, its folder is the cell's
+reaches the data through `objectexplorer`. When the notebook's file is on this machine, its folder is the cell's
 working directory.
 
-## `oe` — the objects, from Python
+## `objectexplorer` — the objects, from Python
 
-Every cell starts with `oe` already imported. It is how Python reaches the same storage the window
+Every cell starts with `objectexplorer` already imported. It is how Python reaches the same storage the window
 reaches: your sign-ins, your cache. **Nothing in a Python cell talks to a provider directly**, so a
 bucket you can browse is a bucket you can read, and one you cannot is one you cannot.
 
 |                      |                                                                                       |
 |----------------------|---------------------------------------------------------------------------------------|
-| `oe.path(uri)`       | one absolute local path, copied into the cache if needed                              |
-| `oe.paths(uri)`      | a list of them with globs expanded — `s3://b/y=*/*.parquet` → forty paths             |
-| `oe.glob(uri)`       | the matching URIs, without downloading anything                                       |
-| `oe.stat(uri)`       | `{"size": …, "mtime": …}`, or `None`                                                  |
-| `oe.query(sql)`      | rows from the app's own [SQL](/analyze/sql) engine, as a list of dicts                |
-| `oe.frame(sql)`      | the same as a DataFrame — needs pandas                                                |
-| `oe.open(uri, mode)` | an open file over the local copy                                                      |
-| `oe.current`         | the object this notebook is on, as `{"path": …, "uri": …}`                            |
-| `oe.uri()`           | that object's URI                                                                     |
+| `objectexplorer.path(uri)`       | one absolute local path, copied into the cache if needed                              |
+| `objectexplorer.paths(uri)`      | a list of them with globs expanded — `s3://b/y=*/*.parquet` → forty paths             |
+| `objectexplorer.glob(uri)`       | the matching URIs, without downloading anything                                       |
+| `objectexplorer.stat(uri)`       | `{"size": …, "mtime": …}`, or `None`                                                  |
+| `objectexplorer.query(sql)`      | rows from the app's own [SQL](/analyze/sql) engine, as a list of dicts                |
+| `objectexplorer.frame(sql)`      | the same as a DataFrame — needs pandas                                                |
+| `objectexplorer.open(uri, mode)` | an open file over the local copy                                                      |
+| `objectexplorer.current`         | the object this notebook is on, as `{"path": …, "uri": …}`                            |
+| `objectexplorer.uri()`           | that object's URI                                                                     |
 
-`oe.query` reads files on this machine by their path, with the same readers the explorer uses — a
-parquet, a csv, a `.sav`, a table of a DuckDB file. For an object in a bucket, `oe.path` first:
+`objectexplorer.query` reads files on this machine by their path, with the same readers the explorer uses — a
+parquet, a csv, a `.sav`, a table of a DuckDB file. For an object in a bucket, `objectexplorer.path` first:
 
 ```python
 import pandas as pd
 
 # every partition of a Hive export, as local paths
-paths = oe.paths("gs://sales-eu/orders/year=*/month=*/*.parquet")
+paths = objectexplorer.paths("gs://sales-eu/orders/year=*/month=*/*.parquet")
 pd.concat(pd.read_parquet(path) for path in paths)
 ```
 
-`oe` itself needs nothing installed — it is standard library only, so it imports in an environment
+`objectexplorer` itself needs nothing installed — it is standard library only, so it imports in an environment
 you made a second ago and have not put anything in yet.
 
 ## `%sql`
@@ -132,10 +132,10 @@ environment's own setting:
 ```python
 from pyspark.sql import SparkSession
 spark = SparkSession.builder.getOrCreate()
-spark.read.parquet(oe.path("s3://sales-eu/orders/2026-08-24.parquet"))
+spark.read.parquet(objectexplorer.path("s3://sales-eu/orders/2026-08-24.parquet"))
 ```
 
-Spark reads local files, so an object in a bucket goes through `oe.path` first, which copies it into
+Spark reads local files, so an object in a bucket goes through `objectexplorer.path` first, which copies it into
 the cache once and hands Spark the local path.
 
 Note the plain `getOrCreate()` with no `.master(...)` in front of it. How big the session is comes
