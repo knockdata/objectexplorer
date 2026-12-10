@@ -1,0 +1,57 @@
+name: Python package
+
+# The objectexplorer package (python/) built and sent to PyPI, by hand: Run workflow with the version,
+# the app's version the package is released with (one version everywhere; the first is 1.0.12). The
+# version is written into python/pyproject.toml, the one place it lives, before the build. PyPI takes
+# the upload through Trusted Publishing: no token, this workflow and its pypi environment are the
+# publisher configured on pypi.org. A version on PyPI can never be uploaded again.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The version to publish, the app's (1.0.12)"
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v6
+      - name: The version into pyproject.toml
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PYTHON'
+          import os, re
+          version = os.environ["VERSION"]
+          assert re.fullmatch(r"\d+\.\d+\.\d+", version), "a version is three numbers: " + version
+          path = "python/pyproject.toml"
+          text = open(path).read()
+          changed = re.sub(r'(?m)^version = "[^"]*"$', 'version = "%s"' % version, text, count=1)
+          assert changed != text or ('version = "%s"' % version) in text, "no version line in " + path
+          open(path, "w").write(changed)
+          print("version", version)
+          PYTHON
+      - name: The sdist and the wheel
+        run: uv build --out-dir dist python
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-package
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-package
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

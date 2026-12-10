@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "objectexplorer"
+# the app's version this package is released with: the one place it is set (the publish workflow
+# writes its version input here before it builds)
+version = "1.0.12"
+description = "Read, parse and render any file ObjectExplorer opens: tables as Arrow, documents as data, pages as HTML, pictures as PNG"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Knock Data AB" }]
+dependencies = ["pyarrow>=12"]
+keywords = ["arrow", "csv", "excel", "parquet", "s3", "file formats", "reader"]
+classifiers = [
+	"Programming Language :: Python :: 3",
+	"Operating System :: MacOS",
+	"Operating System :: POSIX :: Linux",
+	"Operating System :: Microsoft :: Windows",
+	"Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://objectexplorer.com"
+Documentation = "https://objectexplorer.com/analyze/python-package"
+Source = "https://github.com/knockdata/objectexplorer/tree/main/python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["objectexplorer"]
+
+[tool.hatch.build.targets.sdist]
+include = ["objectexplorer", "README.md", "pyproject.toml"]

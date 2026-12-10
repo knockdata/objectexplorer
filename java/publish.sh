@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sends the jar to Maven Central, signed, as com.objectexplorer:objectexplorer-spark:<version in pom.xml>.
-# It stays unpublished until Publish is pressed on central.sonatype.com; a published version can
-# never be taken back or replaced.
+# Published at once, the build waiting until Central says published; a published version can
+# never be taken back or replaced. Run by foldone's tools/publish-release.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -21,5 +21,5 @@ elif ! gpg --list-secret-keys --with-colons 2>/dev/null | grep -q '^sec'; then
 else
 	echo "… building, signing and sending $version (mvn -P release deploy)"
 	mvn -B -q -P release deploy
-	echo "✓ sent $version. Check it and press Publish on https://central.sonatype.com/publishing/deployments"
+	echo "✓ published $version: https://central.sonatype.com/artifact/com.objectexplorer/objectexplorer-spark/$version"
 fi
