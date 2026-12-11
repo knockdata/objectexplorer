@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.14  —  2026-12-11
+### What's new
+- Markdown and notebooks show any file in place: write it as a picture, ![caption](file), and it appears as its own tab shows it
+- A link to a file on the web opens in a page of its own, only the file, nothing around it
+- A circuit board's layers switch on and off from a Layers list at its top right
+
+### All changes
+- a tab you come back to keeps its zoom and place
+- Arrow, HDF5 and NetCDF files open on their table
+- a part of a Browser page saved as a book, Word or OpenDocument keeps its pictures
+- a board of many filled shapes draws quickly in the browser
+- on Windows, changing the language opens the app's window again, not the browser
+- in VS Code, the extension no longer asks for the login password, and copy and paste take the text you just copied
+- a notebook's kernel menu ends with Kernel Settings…
+- line numbers are left out when you select text
+- the zoom of a PDF stays inside its pane
+
 ## v1.0.13  —  2026-12-10
 ### What's new
 - Markdown with live values: a link such as [5](#apples=1..10) becomes a number you drag with ⌘ held, and every value worked out from it follows
