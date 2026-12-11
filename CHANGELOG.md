@@ -6,7 +6,7 @@ What changed in each version. Every build is on the
 
 ## v1.0.14  —  2026-12-11
 ### What's new
-- Markdown and notebooks show any file in place: write it as a picture, ![caption](file), and it appears as its own tab shows it
+- Markdown and notebooks show any file in place: write it as a picture, `![caption](file)`, and it appears as its own tab shows it
 - A link to a file on the web opens in a page of its own, only the file, nothing around it
 - A circuit board's layers switch on and off from a Layers list at its top right
 
