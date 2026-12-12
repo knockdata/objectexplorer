@@ -4,6 +4,23 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.15  —  2026-12-12
+### What's new
+- Install in a file's menu puts an app, a disk image or an installer package where it belongs: Applications on the Mac, the system's installer on Windows and Linux
+- Print a file on Windows and Linux too
+
+### All changes
+- a Windows program gets Run in its menu; a click alone never starts it
+- New Window, tooltips and the save dialog on Windows and Linux
+- Find in page in the Browser on Windows
+- on Windows, text in pictures and scans can be read
+- on Linux, opening a second file brings the window you have to the front instead of a second one
+- a Browser page part saved as a book, Word or OpenDocument keeps its end on Windows
+- Translate of a word you translated before no longer keeps spinning in the browser
+- in the browser, the page of your own computer keeps the app's settings, Translate's languages among them
+- in QLingo, ⌘Z (Ctrl+Z) brings back the last word you cut
+- line numbers are never selected with the text
+
 ## v1.0.14  —  2026-12-11
 ### What's new
 - Markdown and notebooks show any file in place: write it as a picture, `![caption](file)`, and it appears as its own tab shows it
