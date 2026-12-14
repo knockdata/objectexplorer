@@ -4,6 +4,14 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.16  —  2026-12-14
+### What's new
+- Your own server can pass a second site to another program on the same machine: name its address in the configuration, and the certificate covers it too
+
+### All changes
+- sharing your own screen during a call moves the call to a corner, so the window you share shows the app
+- a private tab's page sits in the middle of the window
+
 ## v1.0.15  —  2026-12-12
 ### What's new
 - Install in a file's menu puts an app, a disk image or an installer package where it belongs: Applications on the Mac, the system's installer on Windows and Linux
