@@ -48,7 +48,7 @@ What changed in each version. Every build is on the
 
 ## v1.0.13  —  2026-12-10
 ### What's new
-- Markdown with live values: a link such as [5](#apples=1..10) becomes a number you drag with ⌘ held, and every value worked out from it follows
+- Markdown with live values: a link such as `[5](#apples=1..10)` becomes a number you drag with ⌘ held, and every value worked out from it follows
 - A drums block in Markdown plays its patterns on a recorded drum kit, shown as a grid or as a drum sheet
 - A Browser page prints whole or only the part you pick, and Convert Part… saves that part as a PDF or a web page
 
