@@ -4,6 +4,34 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.17  —  2026-12-17
+### What's new
+- A recorded demo shows your hands: a laser pointer while you hold Option, a marker on selected text, and the keys you hold
+- Reduce Noise in the player's bar takes the background noise out of speech as it plays, on the Mac
+- The Browser's tab menu closes the other tabs, the tabs before or the tabs after
+
+### All changes
+- ⌘S (Ctrl+S) saves the file in any view, and an edit made as text shows in the file's other views before it is saved
+- each folder keeps its own sort order
+- a notebook cell folds to two rows from a chevron at its top, and its output folds on its own
+- a notebook's table shows every column with its type, and one row for its filters, row count and run time
+- a notebook has one JavaScript kind of cell, and each kind of cell starts on example code
+- a notebook's model cell trains, then predicts for a row you pick, with importance and SHAP side by side
+- a recording stops from the system's menu bar, on Windows from the notification area
+- a demo's question offers Discard, and a demo's effects show over a Browser page too
+- a video whose sound ends before its picture plays to its end
+- in VS Code, a video whose sound the editor cannot play gets its sound from a converted copy
+- a sound with one channel is called mono
+- Clear History stands at the right under the recently opened files, and asks first
+- words after an address in the Browser's address field are searched
+- a link that starts a download no longer leaves an empty tab
+- in Settings, a click on a location's name gives it a label of your own, shown in the tree
+- Settings lists only the agents found on your computer, each with a switch
+- the activity bar's ? opens the command palette
+- dragging a selection past the edge of code scrolls it
+- your own server gives each site it passes on a certificate of its own
+- every dialog has the theme's background
+
 ## v1.0.16  —  2026-12-14
 ### What's new
 - Your own server can pass a second site to another program on the same machine: name its address in the configuration, and the certificate covers it too
