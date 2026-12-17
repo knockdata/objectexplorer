@@ -4,6 +4,17 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.18  —  2026-12-17
+### What's new
+- Reduce Noise works on a video playing in the Browser, on YouTube and most other sites, from the command palette (Audio: Reduce Noise), on the Mac
+- Several files can be selected in the list, the grid and the tree, with ⇧ and ⌘ clicks or by dragging a band round them
+
+### All changes
+- Refresh on a file in cloud storage fetches it again when it changed
+- a zip larger than 2 GB opens and lists its entries
+- Escape ends a drag without dropping anything
+- a quick second click on a file that is still opening no longer opens it twice
+
 ## v1.0.17  —  2026-12-17
 ### What's new
 - A recorded demo shows your hands: a laser pointer while you hold Option, a marker on selected text, and the keys you hold
