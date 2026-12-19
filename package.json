@@ -1,6 +1,6 @@
 {
 	"name": "objectexplorer-site",
-	"version": "1.0.18",
+	"version": "1.0.19",
 	"description": "ObjectExplorer: VSCode for cloud storage, explore, analytics and machine learning",
 	"private": true,
 	"type": "module",
