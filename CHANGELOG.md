@@ -4,6 +4,18 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.19  —  2026-12-19
+### What's new
+- Every menu shows the keys of its commands, and the file, tab and selection menus have new keys
+- A cloud file whose copy on this computer is gone offers Download Again
+
+### All changes
+- Move to Trash takes the file out of the list at once, and ⌘Z (Ctrl+Z) puts it back at once
+- Refresh on a cloud file in the tree fetches it again when it changed
+- Delete Permanently is asked in place
+- a right-click menu is wide enough for its commands
+- a search through a very large text no longer hangs
+
 ## v1.0.18  —  2026-12-17
 ### What's new
 - Reduce Noise works on a video playing in the Browser, on YouTube and most other sites, from the command palette (Audio: Reduce Noise), on the Mac
