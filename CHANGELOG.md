@@ -4,6 +4,16 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.20  —  2026-12-19
+### What's new
+- Thunderbird's mail folders open as mailboxes, each conversation shown as bubbles
+- A picture can be rotated and mirrored
+
+### All changes
+- Search reads files in a program of its own, so the window stays responsive and a file that hangs is skipped
+- Search no longer reads the app's own cache
+- A view of a single page shows no page arrows
+
 ## v1.0.19  —  2026-12-19
 ### What's new
 - Every menu shows the keys of its commands, and the file, tab and selection menus have new keys
