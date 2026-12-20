@@ -4,6 +4,17 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.21  —  2026-12-20
+### What's new
+- A search asked again answers at once, and a search toggle searches without waiting
+- The search index's own files open in a viewer of their parts
+
+### All changes
+- Search finds a file by the words a person reads in it, one result a file
+- A search result in a file kept on one very long line no longer stalls the window
+- A browser tab that stops reading no longer makes the app hold its updates in memory
+- A chosen tab or toggle shows green letters and a green border instead of a green fill
+
 ## v1.0.20  —  2026-12-19
 ### What's new
 - Thunderbird's mail folders open as mailboxes, each conversation shown as bubbles
