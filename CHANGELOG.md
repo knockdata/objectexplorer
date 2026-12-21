@@ -4,6 +4,19 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.22  —  2026-12-21
+### What's new
+- New File offers 45 kinds of file in nine families, and New File and New Folder ask for the name in place
+- A notebook runs lines starting with `!` as shell commands, offers to install uv when it is missing, and times a cell with `%time`
+
+### All changes
+- A mailbox larger than 2 GB opens, its newest conversations first
+- Mail opens on its message, and an e-mail's attachments open in place under it
+- An e-mail inside a Thunderbird folder opens in the browser page too
+- The update button shows its download filling, and Restart to Finish when it is ready
+- A download fills the item you clicked as it goes
+- A big CSV shows its table from its first megabyte at once, then whole
+
 ## v1.0.21  —  2026-12-20
 ### What's new
 - A search asked again answers at once, and a search toggle searches without waiting
