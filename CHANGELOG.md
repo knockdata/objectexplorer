@@ -16,6 +16,7 @@ What changed in each version. Every build is on the
 - The update button shows its download filling, and Restart to Finish when it is ready
 - A download fills the item you clicked as it goes
 - A big CSV shows its table from its first megabyte at once, then whole
+- A column's filter list opens at once on a huge table, showing the 100 values held most and more as you scroll
 
 ## v1.0.21  —  2026-12-20
 ### What's new
