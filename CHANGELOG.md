@@ -4,6 +4,12 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.23  —  2026-12-21
+### All changes
+- A download says how much has come in of its whole size
+- SQL reads a table attached to an e-mail, or inside a Thunderbird mail folder
+- An e-mail in the tree shows a mail icon, and a mailbox's conversations an icon of their own
+
 ## v1.0.22  —  2026-12-21
 ### What's new
 - New File offers 45 kinds of file in nine families, and New File and New Folder ask for the name in place
