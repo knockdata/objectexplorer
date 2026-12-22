@@ -491,6 +491,12 @@ async function checkLinks(visited) {
 				result = await status(checkedAddress(address))
 				attempt += 1
 			}
+			// no answer at all (a connect that timed out, a reset): asked once more after 5 s, since one
+			// connect in about 400 failed in two runs while the same address answered every time by hand (1.0.24)
+			if (result.code === 0) {
+				await wait(5000)
+				result = await status(checkedAddress(address))
+			}
 			// a site that refuses robots (403, 429, LinkedIn's 999) is not a dead link; it is said, as a warning
 			if (result.code === 403 || result.code === 429 || result.code === 999) {
 				console.log(`  (unsure: ${address} answers ${result.code} to a script)`)
