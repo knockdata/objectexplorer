@@ -4,6 +4,16 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.24  —  2026-12-22
+### What's new
+- Word, PowerPoint and Excel files can be edited in place and saved back with ⌘S
+
+### All changes
+- A mailbox's conversations show each message's date, and the newest one's on each conversation
+- An e-mail's attachments are listed in its bubble; one clicked opens over the conversation
+- A file opened inside an e-mail keeps the app's text size
+- An e-mail page has no page bar of its own: ⌘+ and ⌘− size its text
+
 ## v1.0.23  —  2026-12-21
 ### All changes
 - A download says how much has come in of its whole size
