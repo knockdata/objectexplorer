@@ -4,6 +4,21 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.25  —  2026-12-23
+### What's new
+- ⌘-click (Ctrl+click) a line in a Word file's XML to see in place what it points to, step by step
+- A link in the Browser can be followed in Heroes as that one page only, with Follow This Link to Hero
+
+### All changes
+- Editing a Word paragraph no longer moves the page, and its pictures stay where they are
+- A numbered list in a Word file is numbered again as you edit it
+- A table in a Word file shows without gaps between its cells, and Enter at the end of a row adds one below
+- Editing a Word file no longer doubles a picture or loses text typed in an empty table cell
+- Hovering a name in a Word file's XML says what it is
+- A long XML file opened at a line no longer runs the app out of memory
+- The menu for following a link to a hero is easier to read on the Mac
+- A Word page and an open call no longer show a double line at their edge
+
 ## v1.0.24  —  2026-12-22
 ### What's new
 - Word, PowerPoint and Excel files can be edited in place and saved back with ⌘S
