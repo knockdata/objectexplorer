@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath, URL } from "node:url"
 import { defineConfig } from "vitepress"
+import { devServer } from "./devServer.js"
 
 // Where the built site is rooted. objectexplorer.com serves it at the domain root, which is the
 // default; GitHub Pages serves the same build under /objectexplorer/, and sets DOCS_BASE to say
@@ -192,7 +193,7 @@ export default defineConfig({
 	// for ThemeNav and ThemeFooter, the override VitePress documents for its internal components. Its
 	// outline item is swapped too, for ThemeOutlineItem, which lays a release out as version and date.
 	vite: {
-		plugins: [ownSite],
+		plugins: [ownSite, devServer()],
 		// The app the docs frame: the live one unless APP_URL says otherwise, so a change can be
 		// tried against a local app before it ships — APP_URL=http://localhost:3034/ npm run docs:dev
 		define: {
