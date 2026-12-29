@@ -118,7 +118,6 @@ In a text file on this machine — see [editing text](/explore/edit):
 | `⌘S`       | save the file                                                                 |
 | `⌘Z`       | take back the last edit, also past a save                                     |
 | `⇧⌘Z`      | put it back                                                                   |
-| `F8` `⇧F8` | in Markdown, the [writing tool](/analyze/writing)'s next flag, the one before |
 
 ## Measuring
 

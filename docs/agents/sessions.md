@@ -69,7 +69,7 @@ that is what removing the rule is.
 
 ## The session list
 
-**Settings → MCP sessions** — one row per session, newest first, whether the agent came in over MCP
+**Settings → MCP Sessions** — one row per session, newest first, whether the agent came in over MCP
 or through the `objectexplorer` command line.
 
 ```
@@ -126,7 +126,7 @@ listObjects  sales-lake  exports/          allowed → allowed
 query        sales-lake  delta/orders/     allowed → denied  (deny ^exports/hr/)
 ```
 
-It is the **Recheck** button on a session in **Settings → MCP sessions**.
+It is the **Recheck** button on a session in **Settings → MCP Sessions**.
 So a rule file that was just tightened can be checked against the traffic it will actually meet, and
 a denial that surprised someone can be reproduced on demand.
 

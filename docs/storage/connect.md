@@ -15,6 +15,11 @@ The **+** in the side bar's header, **Add a location**, is the short way: **Loca
 folder picker at once, **Photos Library** on a Mac adds [the Photos library](/storage/photos), each cloud opens Settings on its Locations pane, and **FTP…**, **FTPS…** and
 **SFTP…** open a new server account there.
 
+**Address…** in the same menu takes a location as you would type it: `smb://nas/files` for a Windows or
+Samba share, `nfs://`, `ftp://`, `ftps://`, `sftp://`, or `https://` for WebDAV (files over the web's own
+protocol). A share is connected by the system and is then an ordinary folder. When its server stops
+answering, the tree says **Not connected** and offers **Connect Again**.
+
 | Provider                                                                       | Connect with                                                                                               |
 |--------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
 | <img src="/format/s3.svg" width="18"> [Amazon S3](/storage/s3)                 | whatever your AWS setup already has, an SSO or MFA sign-in in the app, or a pasted key or `accessKeys.csv` |
@@ -78,7 +83,7 @@ picks the change up.
 Signing in, adding a key and adding a root happen only on the machine the app runs on, or with `objectexplorer`.
 When the app serves other people — a server they reach in their browser, or a desktop started with
 `connect=<server address>` — their pages have no Connections, and a remote signed-in user sees only the
-roots the owner turned on in **Settings → Admin → Other machines**. A request counts as local only
+roots the owner turned on in **Settings → Admin → Other Machines**. A request counts as local only
 when it comes from this machine and did not pass through a proxy; an ssh tunnel counts as local.
 The keys stay on the server: a connected window reads the buckets without ever seeing them.
 

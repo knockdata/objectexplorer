@@ -21,7 +21,7 @@ blocks drawn. Its front matter shows as foldable, coloured YAML. The **text** mo
 the source. A Markdown file that is a deck opens as its [slides](/formats/slides).
 
 On this machine, that source is also editable: type, and `⌘S` saves it back — see
-[editing text](/explore/edit). That is where the [writing assistant](/analyze/writing) lives.
+[editing text](/explore/edit). That is where the [writing tool](/analyze/writing) lives.
 **Book**, the open-book icon in the toolbar, reads the page as a book, two pages at a time — see
 [ebooks](/formats/ebooks#book).
 

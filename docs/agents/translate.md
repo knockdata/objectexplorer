@@ -27,7 +27,7 @@ its hardest words), from a topic typed in Settings, and from **Mark New Words**:
 Markdown file's, a PDF's or an ebook's search, or the button in the Browser's toolbar, takes the
 hardest words of the chapter or the page you are reading, and marks every word of your cards there.
 
-## Settings → QLingo
+## Settings → Translate
 
 | Setting                        | What it sets                                                                |
 |--------------------------------|-----------------------------------------------------------------------------|

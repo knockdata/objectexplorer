@@ -64,8 +64,7 @@ roles: who signed in decides whose session it is, not what it may configure. A p
 machine:
 
 - sees only the folders and buckets the owner shared with it ([below](#what-other-machines-may-reach));
-- runs Python cells only when the owner turned that on;
-- adds and fetches [writing](/analyze/writing) sources only when the owner turned that on.
+- runs Python cells only when the owner turned that on.
 
 The parts it may not use are not shown on its page.
 
@@ -190,7 +189,6 @@ file.
 	"oidc": { "issuer": "https://integrator-1234567.okta.com", "client_id": "…", "client_secret": "…", "label": "Okta" },
 	"roots": ["/data/shared", "s3://lake"],
 	"remote_python": false,
-	"remote_web": false,
 	"audit": { "gcp_project": "my-project" }
 }
 ```
@@ -201,7 +199,7 @@ file.
 | `aliases`                              | other names of `domain`: answered with a redirect to it, and on the certificate                          |
 | `acme`                                 | how `tls=auto` gets its certificate ([the acme key](/self-hosting/domain-and-certificate#the-acme-key))  |
 | `oidc`, `saml`, `tokens`               | the [sign-in](#sign-in)                                                                                  |
-| `roots`, `remote_python`, `remote_web` | [what other machines may reach](#what-other-machines-may-reach)                                          |
+| `roots`, `remote_python`               | [what other machines may reach](#what-other-machines-may-reach)                                          |
 | `audit`                                | the [audit log](#the-audit-log)'s Cloud Logging project                                                  |
 | `enterprise`                           | `true`: an enterprise server before it has a licence, on its [trial](#the-trial)                         |
 
@@ -273,13 +271,12 @@ A page of another machine sees only the folders and buckets in `roots`, and noth
 server: every path it names is checked, links followed, so `..` and a link pointing out of a root
 lead nowhere. With no roots, it reaches nothing. The server's own page sees everything.
 
-Set it on the server, in **Settings → Admin → Other machines**: a tick for each folder of the tree,
-and **Run Python cells** and **Add and fetch web sources**. Or on its command line:
+Set it on the server, in **Settings → Admin → Other Machines**: a tick for each folder of the tree,
+and **Run Python Cells**. Or on its command line:
 
 ```sh
 objectexplorer settings set server.roots /data/shared s3://lake
 objectexplorer settings set server.remote_python true
-objectexplorer settings set server.remote_web false
 ```
 
 Both write the config file, and a running server reads it again when it changes.

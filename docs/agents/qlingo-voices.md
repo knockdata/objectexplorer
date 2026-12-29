@@ -5,14 +5,14 @@ compact voices, which sound flat in most languages. A better voice is a free dow
 system, done once, and every app then uses it. QLingo takes the best voice installed by itself:
 premium, then enhanced, then compact.
 
-**Settings → QLingo** shows the voice that says each language, and its quality. **Better Voice…** under
+**Settings → Translate** shows the voice that says each language, and its quality. **Better Voice…** under
 the list opens the steps for your system, and on a Mac or on Windows the system's own page for it.
 
-<img src="/screenshot/qlingo-voice-settings.png" alt="Settings → QLingo: each language with its voice, Lili (Premium) for Chinese, Alva (Premium) for Swedish, Thomas (compact) for French; under the list a line saying how many of the languages ticked have only a compact voice and the Better Voice… button; How to get a better voice opened with its five steps">
+<img src="/screenshot/qlingo-voice-settings.png" alt="Settings → Translate: each language with its voice, Lili (Premium) for Chinese, Alva (Premium) for Swedish, Thomas (compact) for French; under the list a line saying how many of the languages ticked have only a compact voice and the Better Voice… button; How to get a better voice opened with its five steps">
 
 ## On a Mac
 
-1. In **Settings → QLingo**, press **Better Voice…**. System Settings opens on **Accessibility →
+1. In **Settings → Translate**, press **Better Voice…**. System Settings opens on **Accessibility →
    Read & Speak** (on macOS 15 and earlier, **Spoken Content**).
 
    <img src="/screenshot/qlingo-voice-mac-read-speak.png" alt="System Settings, Accessibility → Read & Speak: Accessibility Reader, Speak selection, Speak item under the pointer, Speak announcements, Speak typing feedback, then System speech language and System voice (Samantha) with its menu">
@@ -35,7 +35,7 @@ Premium or an Enhanced voice instead.
 
 ## On Windows
 
-1. In **Settings → QLingo**, press **Better Voice…**. Settings opens on **Time & language → Speech**.
+1. In **Settings → Translate**, press **Better Voice…**. Settings opens on **Time & language → Speech**.
 2. Under **Manage voices**, press **Add voices**.
 
    <img src="/screenshot/qlingo-voice-windows-speech.png" alt="Windows Settings, Time & language → Speech: Choose a voice, Voice speed, Preview voice, and under Manage voices the Add voices button">

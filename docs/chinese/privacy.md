@@ -38,7 +38,6 @@ ObjectExplorer 是运行在你自己电脑上的一个原生程序。每一种�
 | objectexplorer.com：同样的两项，转发而来  | 仅当无法连接 GitHub 时                                        |
 | objectexplorer.com：这个安装运行的版本    | 至多每天一次，随更新检查一起，仅在你同意之后（见上文）        |
 | uv：一个 Python 构建，以及你指定的软件包  | 当你创建 [Python 环境](/analyze/python)或向其中安装软件包时   |
-| 你添加为样式来源的网页                    | 当你在[写作工具](/analyze/writing)中添加或重新索引一个时      |
 | objectexplorer.com：你的许可证            | 启动时，以及套餐最后三天内，仅在你注册之后                    |
 | objectexplorer.com：演示文件夹            | 已安装的应用每次启动时，仅在它有变化时才重新获取              |
 | objectexplorer.com：“询问…”所支持的助手   | 启动时，至多每小时一次                                        |

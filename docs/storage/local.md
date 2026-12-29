@@ -1,6 +1,6 @@
 # Local folders
 
-A folder on this machine is a root like any bucket: pick it in **Settings → Local folder** with
+A folder on this machine is a root like any bucket: pick it in **Settings → Local Folder** with
 **Add Folder…**, or **Local Folder…** under the **+** in the side bar's header, and it appears in
 the tree, on any disk or mounted volume. From the command line, `objectexplorer folder add ~/data` does the same.
 

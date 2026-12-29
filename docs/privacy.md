@@ -65,7 +65,6 @@ data or a path on this machine, except a file you send us yourself.
 | objectexplorer.com: the same two, passed on   | only when GitHub cannot be reached                                          |
 | objectexplorer.com: which version this runs   | at most once a day, with the update check, only after you said yes (above)  |
 | uv: a Python build, and the packages you name | when you make a [Python environment](/analyze/python) or install into one   |
-| The web pages you added as style sources      | when you add or reindex one in [the writing tool](/analyze/writing)         |
 | objectexplorer.com: your licence              | at start, and in a plan's last three days, only once you have signed up     |
 | objectexplorer.com: the demo folder           | at each start of the installed app, fetched again only when it changed      |
 | objectexplorer.com: the assistants Ask… knows | at start, at most once an hour                                              |

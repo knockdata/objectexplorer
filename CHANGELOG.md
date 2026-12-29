@@ -4,6 +4,30 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.26  —  2026-12-29
+### What's new
+- Search inside what a search found: + beside the search box opens another box under it, three at most
+- Add a location by typing its address: a Windows or Samba share, NFS, FTP, FTPS, SFTP or WebDAV
+- The writing tool gives up to three better ways to put the sentence you are in, written by your agent
+- Search in a file has fuzzy, match case, whole word and regular expression, in every view and in a PDF
+
+### All changes
+- Settings has a Search page: the search index is off until you turn it on, and you pick the folders not searched
+- A search narrowed to a folder reads only that folder, so it is done in seconds
+- A slow or lost network share no longer freezes the window, and it says Not connected with Connect Again
+- New Folder, delete, undo and cut work on network shares, and a share without a Trash says Delete Permanently
+- A save, move or delete that stops half way no longer loses the file
+- SQL keeps every digit of large whole numbers and no longer loses empty values in large answers
+- CSV, ORC and Arrow tables show long numbers, times and nested values as they are in the file
+- Word, Excel and PowerPoint edits are saved whole, and no words are glued together or missing in Word files
+- E-mails in older and Chinese character sets, RTF, EPUB and OpenDocument texts read correctly
+- A damaged picture no longer ends the app, and a phone's photo stands upright on Windows and Linux
+- The see-through parts of a 3D model, such as leaves, are cut out instead of black
+- A video inside a web page plays after a press, with protection on too
+- The address field keeps its text selected while a page loads
+- A tab in the editor is four spaces wide at every zoom, and a double click selects the word under the pointer
+- Someone you share a folder with reaches nothing outside it, and cannot change settings of your computer
+
 ## v1.0.25  —  2026-12-23
 ### What's new
 - ⌘-click (Ctrl+click) a line in a Word file's XML to see in place what it points to, step by step

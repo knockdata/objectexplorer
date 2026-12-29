@@ -103,7 +103,7 @@ nothing comes back from an earlier visit. As you open tabs, the address follows 
 reopens the tabs you left open.
 
 What needs a machine of your own stays in the desktop app and the command line: cloud connections,
-the MCP door for agents, Python, the writing tool's sources, and Check for Updates. The browser
+the MCP door for agents, Python, and Check for Updates. The browser
 version leaves those panes out rather than showing one that can only fail.
 
 In the browser, the download icon above the account icon, at the bottom of the activity bar, is

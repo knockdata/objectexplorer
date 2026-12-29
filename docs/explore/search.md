@@ -10,8 +10,9 @@ zip is found, and the result says "slide 3".
 
 ## The index
 
-Opening the search panel brings an index of every folder in the tree up to date; the count line says
-how far it has got. A file is read again only when it changed, and a folder on this disk is followed
+A search reads the files themselves until you turn on **Use Search Index to Speed up Search** in
+**Settings → Search**; a large folder is then answered at once. The index covers every folder in the
+tree, and the count line says how far it has got. A file is read again only when it changed, and a folder on this disk is followed
 from then on, so its index keeps itself current. A query is searched a moment after you stop typing,
 and the answer fills in as it is found: files not indexed yet are read for it there and then.
 
@@ -29,6 +30,16 @@ and the answer fills in as it is found: files not indexed yet are read for it th
 
 To search one folder, right-click it and pick **Find in Folder…**: the panel opens with files to
 include set to that folder.
+
+## Searching what was found
+
+The **+** beside the search box opens another box under it, which searches only the files the first
+one found; three boxes at most. **−** takes the boxes under it away.
+
+## Folders left out
+
+**Settings → Search** lists the folders not searched, such as `node_modules`, `build` and `dist`. Add one
+by its name, which leaves out every folder called so, or by its path.
 
 ## The results
 

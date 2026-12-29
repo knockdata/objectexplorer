@@ -94,9 +94,6 @@ objectexplorer settings set mcp.limits.rowsPerCall 500
 | `hidden`                     | Local folder | folders kept out of the tree                               |
 | `off`                        | Connections  | services turned off: `gcs`, `s3`, `azure`, `onelake`       |
 | `cache.limit`                | Cache        | whole gigabytes, 1 or more                                 |
-| `writing.show_passages`      | Writing tool | `true`, `false`                                            |
-| `writing.show_phrases`       | Writing tool | `true`, `false`                                            |
-| `writing.show_flags`         | Writing tool | `true`, `false`                                            |
 | `mcp.enabled`                | MCP          | `true`, `false`                                            |
 | `mcp.follow`                 | MCP          | `true`, `false`                                            |
 | `mcp.debounceMs`             | MCP          | 10 to 2000                                                 |
@@ -110,7 +107,6 @@ objectexplorer settings set mcp.limits.rowsPerCall 500
 | `python.<venv>.spark.memory` | Python       | whole gigabytes, for each Python environment               |
 | `server.roots`               | Admin        | the folders and buckets other machines may reach           |
 | `server.remote_python`       | Admin        | `true`, `false`: other machines may run Python cells       |
-| `server.remote_web`          | Admin        | `true`, `false`: other machines may fetch writing sources  |
 
 A list value takes several words, `objectexplorer settings set off s3 azure`, and none clears it:
 `objectexplorer settings set hidden`. A relative folder is taken from where you are. A JSON value is one
