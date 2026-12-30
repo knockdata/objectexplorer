@@ -4,6 +4,19 @@ What changed in each version. Every build is on the
 [releases page](https://github.com/knockdata/objectexplorer/releases); the download links on
 [objectexplorer.com](https://objectexplorer.com/#download) always fetch the newest one.
 
+## v1.0.27  —  2026-12-30
+### What's new
+- A calendar opens as a page of its own by month, week or year, with a picture or a short video behind each month
+- Drag a sticker onto a day, write on it, give it a time, and tick it off when it is done
+- Calendars for 2027 are in the demo for 28 countries, each with its holidays
+- Apps is in the activity bar: keep a calendar there and open it with one press
+
+### All changes
+- A calendar's settings hold its pictures, quotes, colours and the countries whose holidays it shows
+- Analysis in a calendar shows what the year, a month or a week was spent on
+- What you write in a demo calendar is kept when the app updates
+- The toolbar of a narrow pane no longer keeps moving
+
 ## v1.0.26  —  2026-12-29
 ### What's new
 - Search inside what a search found: + beside the search box opens another box under it, three at most
